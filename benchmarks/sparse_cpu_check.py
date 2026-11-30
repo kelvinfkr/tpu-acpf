@@ -4,6 +4,8 @@ import argparse
 from dataclasses import replace
 import hashlib
 import json
+import os
+import platform
 from pathlib import Path
 from statistics import median
 from time import perf_counter
@@ -41,6 +43,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
     parser.add_argument("--repeats", type=int, default=3)
+    parser.add_argument("--batch-size", type=int, help="Use the first N profiles in the reference.")
     parser.add_argument("--out", required=True, type=Path)
     args = parser.parse_args()
     if args.repeats < 1:
@@ -54,11 +57,15 @@ def main():
     net = Network.read(json.loads((root / "network.json").read_text()))
     if not net.connected or net.bus.tolist() != metadata["ordered_bus_ids"]:
         raise ValueError("Julia and SciPy bus IDs or connectivity differ")
-    profiles = np.asarray(json.loads((root / "profiles.json").read_text()))
+    all_profiles = np.asarray(json.loads((root / "profiles.json").read_text()))
+    count = len(all_profiles) if args.batch_size is None else args.batch_size
+    if not 1 <= count <= len(all_profiles):
+        parser.error("batch-size must select at least one and at most all reference profiles")
+    profiles = all_profiles[:count]
     p = net.p[:, None] * profiles[:, 0]
     q = net.q[:, None] * profiles[:, 1]
-    count = len(profiles)
-    ref = np.memmap(root / "julia_v.f64", mode="r", dtype="<f8", shape=(count, 2, len(net.bus)))
+    ref = np.memmap(root / "julia_v.f64", mode="r", dtype="<f8",
+                    shape=(len(all_profiles), 2, len(net.bus)))[:count]
     times = []
     with threadpool_limits(limits=1, user_api="blas"):
         begin = perf_counter()
@@ -73,8 +80,13 @@ def main():
                 load=net.load.real * profile[0] + 1j * net.load.imag * profile[1])
         for i, profile in enumerate(profiles)
     ]
-    metrics = validate(networks, voltage, ref, metadata["valid"])
-    report = dict(grid=root.name, backend="SciPy sparse FP64 CPU", buses=len(net.bus),
+    metrics = validate(networks, voltage, ref, metadata["valid"][:count])
+    cpu_model = next(
+        (line.split(":", 1)[1].strip() for line in Path("/proc/cpuinfo").read_text().splitlines()
+         if line.startswith("model name")), platform.processor()
+    ) if Path("/proc/cpuinfo").is_file() else platform.processor()
+    report = dict(grid=root.name, backend="SciPy sparse FP64 CPU", cpu_model=cpu_model,
+                  logical_cpus=os.cpu_count(), blas_threads=1, buses=len(net.bus),
                   branches=len(net.branch), profiles=count, iterations=iterations,
                   setup_s=setup, solve_s=times, median_s=median(times),
                   julia=metadata["julia"], powermodels=metadata["powermodels"],

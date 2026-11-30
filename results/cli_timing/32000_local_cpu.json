@@ -1,0 +1,117 @@
+{
+  "comparison": "local CPU, serial Julia versus sparse FP64 SciPy",
+  "julia": {
+    "buses": 32000,
+    "profiles": 8,
+    "julia": "1.10.14",
+    "powermodels": "0.21.5",
+    "first_s": 2.775597689,
+    "steady_serial_total_s": 17.092434997999998,
+    "serial_ms_median": 2046.7225889999997,
+    "serial_ms_p95": 2663.6059947999997,
+    "sha256": {
+      "profiles.json": "c9ae5a68dd2444f23ef16ae0f1eb3c5c8532ab547c734a97f8fa3ebd6de7361e",
+      "julia_v.f64": "eba51ac0ee0a768023e1f44a9d5292ae1e7170f58d851b8f6fd56f289af96394",
+      "network.json": "e310f234200a5deb0152ab7283baa62c7b9aea6a6976952fa83abee362259dc7"
+    },
+    "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "valid": 8,
+    "threads": 1
+  },
+  "scipy": {
+    "1": {
+      "grid": "activsg70k_subgrid_32000",
+      "backend": "SciPy sparse FP64 CPU",
+      "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "logical_cpus": 9,
+      "blas_threads": 1,
+      "buses": 32000,
+      "branches": 41929,
+      "profiles": 1,
+      "iterations": 16,
+      "setup_s": 0.11540245499782031,
+      "solve_s": [
+        0.13388181899790652,
+        0.15715274800095358,
+        0.1268598610004119
+      ],
+      "median_s": 0.13388181899790652,
+      "julia": "1.10.14",
+      "powermodels": "0.21.5",
+      "sha256": {
+        "profiles.json": "c9ae5a68dd2444f23ef16ae0f1eb3c5c8532ab547c734a97f8fa3ebd6de7361e",
+        "julia_v.f64": "eba51ac0ee0a768023e1f44a9d5292ae1e7170f58d851b8f6fd56f289af96394",
+        "network.json": "e310f234200a5deb0152ab7283baa62c7b9aea6a6976952fa83abee362259dc7"
+      },
+      "valid": 1,
+      "julia_valid": 1,
+      "nonfinite": 0,
+      "threshold_violations": {
+        "vm_max_pu": 0,
+        "angle_max_deg": 0,
+        "p_flow_max_mw": 0,
+        "q_flow_max_mvar": 0,
+        "slack_p_error_mw": 0,
+        "slack_q_error_mvar": 0,
+        "mismatch_max_pu": 0
+      },
+      "worst": {
+        "vm_max_pu": 7.107647803650252e-13,
+        "angle_max_deg": 1.0158573261263292e-10,
+        "p_flow_max_mw": 3.3885783068399178e-09,
+        "q_flow_max_mvar": 8.211431534732583e-10,
+        "slack_p_error_mw": 3.2887470524656237e-09,
+        "slack_q_error_mvar": 8.211431534732583e-10,
+        "mismatch_max_pu": 4.335642955766161e-12,
+        "julia_mismatch_max_pu": 5.31199610751884e-12
+      }
+    },
+    "8": {
+      "grid": "activsg70k_subgrid_32000",
+      "backend": "SciPy sparse FP64 CPU",
+      "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "logical_cpus": 9,
+      "blas_threads": 1,
+      "buses": 32000,
+      "branches": 41929,
+      "profiles": 8,
+      "iterations": 24,
+      "setup_s": 0.10910763200081419,
+      "solve_s": [
+        1.0234532770009537,
+        1.0477987480007869,
+        1.3292926689973683
+      ],
+      "median_s": 1.0477987480007869,
+      "julia": "1.10.14",
+      "powermodels": "0.21.5",
+      "sha256": {
+        "profiles.json": "c9ae5a68dd2444f23ef16ae0f1eb3c5c8532ab547c734a97f8fa3ebd6de7361e",
+        "julia_v.f64": "eba51ac0ee0a768023e1f44a9d5292ae1e7170f58d851b8f6fd56f289af96394",
+        "network.json": "e310f234200a5deb0152ab7283baa62c7b9aea6a6976952fa83abee362259dc7"
+      },
+      "valid": 8,
+      "julia_valid": 8,
+      "nonfinite": 0,
+      "threshold_violations": {
+        "vm_max_pu": 0,
+        "angle_max_deg": 0,
+        "p_flow_max_mw": 0,
+        "q_flow_max_mvar": 0,
+        "slack_p_error_mw": 0,
+        "slack_q_error_mvar": 0,
+        "mismatch_max_pu": 0
+      },
+      "worst": {
+        "vm_max_pu": 4.0245584642661925e-12,
+        "angle_max_deg": 5.772262389416489e-10,
+        "p_flow_max_mw": 6.327312007670116e-08,
+        "q_flow_max_mvar": 5.175073702901045e-08,
+        "slack_p_error_mw": 2.0536106148938416e-08,
+        "slack_q_error_mvar": 5.175073702901045e-08,
+        "mismatch_max_pu": 1.5277112908052004e-11,
+        "julia_mismatch_max_pu": 4.3689608381841085e-10
+      }
+    }
+  }
+}

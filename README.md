@@ -144,6 +144,8 @@ The sparse FP64 CPU solver also passed all eight Julia comparisons on a subgrid 
 
 The full ACTIVSg70k case was also run using a sparse FP64 CPU solver. All eight operating points passed Julia comparison on the connected 70,000-bus network with 88,207 energized branches. The median for the eight-point batch was **2.293 s** and the largest voltage-magnitude difference was **9.54 × 10⁻¹² p.u.** The 36,000-bus subgrid passed all 32 CPU comparisons. [Full-network record](results/subgrids/activsg70k_cpu_sparse.json) · [Subgrid record](results/subgrids/activsg70k_subgrid_36000_cpu_sparse.json)
 
+The CLI timing comparison includes a matched 32,000-bus run on NVIDIA L4 and its host CPU, as well as CPU scaling through 88,207 branches. [Large-grid CLI timing](results/cli_timing/README.md)
+
 ## Citation
 
 TPU-ACPF contributors. *TPU-ACPF: Batched AC power flow on tensor processing units*. Version 0.1.0 (2026). Include the Git commit used for the calculation. [GitHub repository](https://github.com/kelvinfkr/tpu-acpf) · [CITATION.cff](CITATION.cff)

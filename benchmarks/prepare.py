@@ -13,7 +13,9 @@ from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 
 ROOT = Path(__file__).resolve().parents[1]
-CASES = ("case14", "case30", "case118", "texas2000")
+DEFAULT_CASES = ("case14", "case30", "case118", "texas2000")
+ADDITIONAL_CASES = ("case9", "case24_ieee_rts", "case39", "case57", "case300")
+CASES = DEFAULT_CASES + ADDITIONAL_CASES
 
 
 def ieee_case(name):
@@ -21,7 +23,7 @@ def ieee_case(name):
     base = float(pc["baseMVA"])
     d = {k: {} for k in ("bus", "gen", "branch", "load", "shunt")}
     d["baseMVA"] = base
-    for b in pc["bus"]:
+    for b in np.asarray(pc["bus"], dtype=float):
         i = int(b[0])
         d["bus"][str(i)] = dict(
             index=i,
@@ -41,7 +43,7 @@ def ieee_case(name):
             d["shunt"][str(i)] = dict(
                 index=i, shunt_bus=i, gs=b[4] / base, bs=b[5] / base, status=1
             )
-    for i, g in enumerate(pc["gen"], 1):
+    for i, g in enumerate(np.asarray(pc["gen"], dtype=float), 1):
         d["gen"][str(i)] = dict(
             index=i,
             gen_bus=int(g[0]),
@@ -56,7 +58,7 @@ def ieee_case(name):
         )
         if g[7] and d["bus"][str(int(g[0]))]["bus_type"] in (2, 3):
             d["bus"][str(int(g[0]))]["vm"] = g[5]
-    for i, b in enumerate(pc["branch"], 1):
+    for i, b in enumerate(np.asarray(pc["branch"], dtype=float), 1):
         d["branch"][str(i)] = dict(
             index=i,
             f_bus=int(b[0]),
@@ -249,6 +251,9 @@ def prepare(out, cases, samples, seed):
         for idx, scenario in enumerate(
             names + [f"sample_{i:02d}" for i in range(samples)]
         ):
+            # A connected N-2 needs two independent cycles in the base network.
+            if scenario == "n2" and len(base["branch"]) - len(base["bus"]) < 1:
+                continue
             case_seed = seed + 1000 * CASES.index(name) + idx
             d = dispatch_scenario(copy.deepcopy(base), scenario, case_seed)
             data = (
@@ -273,7 +278,7 @@ def prepare(out, cases, samples, seed):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--work", default="work")
-    p.add_argument("--cases", nargs="+", choices=CASES, default=list(CASES))
+    p.add_argument("--cases", nargs="+", choices=CASES, default=list(DEFAULT_CASES))
     p.add_argument("--samples", type=int, default=8)
     p.add_argument("--seed", type=int, default=20261130)
     a = p.parse_args()

@@ -1,0 +1,92 @@
+{
+  "backend": "cpu",
+  "devices": [
+    "cpu"
+  ],
+  "jax": "0.10.2",
+  "jaxlib": "0.10.2",
+  "python": "3.11.18",
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "julia": "1.10.14",
+  "powermodels": "0.21.5",
+  "limits": {
+    "vm_max_pu": 0.0001,
+    "angle_max_deg": 0.01,
+    "p_flow_max_mw": 0.25,
+    "q_flow_max_mvar": 0.25,
+    "slack_p_error_mw": 0.25,
+    "slack_q_error_mvar": 0.25,
+    "mismatch_max_pu": 0.001
+  },
+  "counts": {
+    "refined": {
+      "disconnected": 5,
+      "pass": 104
+    }
+  },
+  "worst": {
+    "refined": {
+      "vm_max_pu": {
+        "value": 6.110223438327012e-11,
+        "grid": "case57",
+        "scenario": "stress",
+        "p95_scenario_max": 1.4808876347416312e-12
+      },
+      "angle_max_deg": {
+        "value": 3.5054644162813226e-09,
+        "grid": "case57",
+        "scenario": "stress",
+        "p95_scenario_max": 1.1790063867181748e-10
+      },
+      "p_flow_max_mw": {
+        "value": 7.071276897363532e-09,
+        "grid": "case300",
+        "scenario": "light",
+        "p95_scenario_max": 1.9902124392956425e-09
+      },
+      "q_flow_max_mvar": {
+        "value": 7.460776441092776e-09,
+        "grid": "case300",
+        "scenario": "light",
+        "p95_scenario_max": 1.8144785673968038e-09
+      },
+      "slack_p_error_mw": {
+        "value": 6.4646510367083465e-09,
+        "grid": "case300",
+        "scenario": "light",
+        "p95_scenario_max": 6.777090000298346e-10
+      },
+      "slack_q_error_mvar": {
+        "value": 4.915234885771724e-09,
+        "grid": "case9",
+        "scenario": "stress",
+        "p95_scenario_max": 1.2705486662767343e-09
+      },
+      "mismatch_max_pu": {
+        "value": 1.850963826655061e-12,
+        "grid": "case300",
+        "scenario": "stress",
+        "p95_scenario_max": 9.458411005141404e-13
+      },
+      "phasor_max_pu": {
+        "value": 7.97247335372252e-11,
+        "grid": "case57",
+        "scenario": "stress",
+        "p95_scenario_max": 2.3747549100990176e-12
+      },
+      "overload_disagreements": {
+        "value": 0,
+        "grid": "case24_ieee_rts",
+        "scenario": "base",
+        "p95_scenario_max": 0.0
+      },
+      "undervoltage_disagreements": {
+        "value": 0,
+        "grid": "case24_ieee_rts",
+        "scenario": "base",
+        "p95_scenario_max": 0.0
+      }
+    }
+  }
+}

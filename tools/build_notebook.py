@@ -44,10 +44,11 @@ def main():
 
     cell("markdown", """
     # TPU-ACPF
-    Solve three operating points on the IEEE 14-bus grid. The optional experiments compare the same inputs with Julia PowerModels on two branch configurations or on a selected large network. This notebook includes its numerical sources and synthetic Texas input. It can be run from a downloaded copy.
+    Solve three operating points on one of nine built-in electrical cases. The optional experiments compare the same inputs with Julia PowerModels on two branch configurations or on a selected large network. This notebook includes its numerical sources and synthetic Texas input. It can be run from a downloaded copy.
     """)
     cell("code", """
     # @title Experiment settings
+    STARTER_CASE = "case14"  # @param ["case9", "case14", "case24_ieee_rts", "case30", "case39", "case57", "case118", "case300", "texas2000"]
     RUN_PAIRED = False  # @param {type:"boolean"}
     FULL_PAIRED = True  # @param {type:"boolean"}
     PLATFORM = "tpu"  # @param ["tpu", "cpu"]
@@ -79,17 +80,17 @@ def main():
     data = "(\n" + "\n".join("    " + repr(part) for part in encoded) + "\n)"
     cell("code", textwrap.dedent(unpack).replace("CHECKSUM", checksum).replace("ARCHIVE", data))
     cell("code", """
-    # @title Three loading levels on IEEE 14
+    # @title Three loading levels on the selected grid
     import jax
     import numpy as np
     from benchmarks.prepare import base_case
     from tpu_acpf import PowerFlow
 
-    pf = PowerFlow(base_case("case14"))
+    pf = PowerFlow(base_case(STARTER_CASE))
     scale = np.array([0.95, 1.0, 1.05])[:, None]
     flow = pf.solve(p=scale*pf.base_p, q=scale*pf.base_q)
     assert flow.converged.all()
-    print(jax.devices()[0], "| maximum AC mismatch (p.u.)", flow.max_mismatch_pu)
+    print(STARTER_CASE, "|", jax.devices()[0], "| maximum AC mismatch (p.u.)", flow.max_mismatch_pu)
     print("Minimum voltage by operating point (p.u.)", np.abs(flow.voltage).min(axis=1))
     print("First branch P/Q at both ends (p.u.)", pf.branch_flows(flow.voltage[1])[0])
     """)

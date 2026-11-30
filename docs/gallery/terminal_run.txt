@@ -1,0 +1,15 @@
+# INTEL(R) XEON(R) PLATINUM 8573C
+$ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+$ python -u benchmarks/demo_batch.py --case case300 --batch 1024 --require-backend cpu
+Loading JAX and reading the network...
+JAX 0.10.2 | cpu (cpu) | 1.735 s
+case300: 300 buses | 1,024 operating points
+Topology prepared in 0.020 s
+First AC batch (includes JAX compilation)...
+First batch: 3.412 s
+Warm run 1: 1.184 s
+Warm run 2: 1.262 s
+Warm run 3: 1.602 s
+Warm median: 1.262 s | 811 solves/s
+Converged: 1,024/1,024 | Max AC mismatch: 2.26e-12 p.u.
+# Wall time to final output: 9.28 s

@@ -4,6 +4,22 @@ TPU-ACPF solves balanced, steady-state AC power flow for batches of operating po
 
 [Colab notebook](https://colab.research.google.com/github/kelvinfkr/tpu-acpf/blob/main/notebooks/TPU_ACPF.ipynb) · [Downloadable notebook](notebooks/TPU_ACPF.ipynb) · [Software citation](CITATION.cff)
 
+## See it run
+
+![Animated IEEE 14-bus AC power flow under a branch outage](docs/gallery/branch_outage.gif)
+
+The IEEE 14-bus animation opens branch 2–4 from 08:00 to 19:00 under a synthetic daily demand profile. Bus color shows voltage magnitude and line width shows active flow. Each frame is a separate steady-state solution. The right panels track demand and minimum voltage with the intact network as a matched reference. [Static frame](docs/gallery/branch_outage.png) · [48 operating points](results/demo_ieee14.csv)
+
+[![Terminal output from a real CPU AC batch](docs/gallery/terminal_demo.png)](docs/gallery/terminal_demo.mp4)
+
+The command-line recording solves 1,024 operating points on the 300-bus case. The CPU run took **3.412 s** for the first batch including JAX compilation and **1.262 s** per batch at the warm median. The full command reached its final output in **9.28 s**, including three warm runs. All 1,024 points converged. [Play the recording](docs/gallery/terminal_demo.mp4) · [Actual command and output](docs/gallery/terminal_run.txt)
+
+```bash
+python -u benchmarks/demo_batch.py --case case300 --batch 1024 --require-backend cpu
+```
+
+See the [gallery notes](docs/gallery/README.md) to regenerate the figures and recording.
+
 ## First solve
 
 With Python 3.11 or later, run `python -m pip install -e '.[bench]'` from a checkout. The example runs on a CPU or on a TPU runtime with TPU-enabled JAX. The notebook includes the code and the electrical test case. A reader with repository access can also download the notebook and upload it directly to Colab.
@@ -45,6 +61,22 @@ Warm medians use three runs. The speed ratio applies to this batch of two topolo
 
 The conventional suite covers IEEE 14, 30 and 118 buses and the synthetic Texas case. It varies loading, dispatch, reactive demand, PV setpoints, PV/PQ assignments, transformer taps and phase shifts, shunts, initialization and connected branch contingencies. The refined solver passed all 84 connected snapshots against Julia. Both codes identified four deliberately disconnected inputs. The largest bus-voltage magnitude difference was 3.03 × 10⁻¹² p.u. or less, and the largest terminal reactive-flow difference was below 5.69 × 10⁻⁸ MVAr. [Per-scenario comparisons](results/tpu_v5e/scenarios.csv) · [Tolerances and worst cases](results/tpu_v5e/summary.json)
 
+The five additional cases were run on JAX CPU and independently compared with Julia PowerModels 0.21.5. All 104 connected snapshots passed and both implementations identified the five deliberately disconnected inputs. The IEEE 9-bus network has one independent cycle, so its connected N-2 scenario is omitted. The other cases include both N-1 and N-2 snapshots.
+
+| Additional case | Passing connected snapshots | Disconnected inputs | Worst voltage-magnitude difference vs Julia (p.u.) |
+| --- | ---: | ---: | ---: |
+| 9-bus | 20 / 20 | 1 | 5.85 × 10⁻¹² |
+| IEEE RTS 24-bus | 21 / 21 | 1 | 3.08 × 10⁻¹² |
+| New England 39-bus | 21 / 21 | 1 | 7.46 × 10⁻¹³ |
+| 57-bus | 21 / 21 | 1 | 6.11 × 10⁻¹¹ |
+| 300-bus | 21 / 21 | 1 | 6.13 × 10⁻¹² |
+
+![Voltage magnitude differences across nine cases compared with Julia PowerModels](docs/gallery/validation.png)
+
+[Per-scenario data for the five new cases](results/cpu_additional/scenarios.csv) · [Runtime, tolerances and maxima](results/cpu_additional/summary.json)
+
+![Validated TPU solves per second versus batch size for six topologies](docs/gallery/throughput.png)
+
 The table gives the largest batch tested for each topology on one TPU v5e. Smaller batch sizes, compilation time, memory, reference timings, alternative solver modes and errors are in the timing file. The six largest batches cover 1,536 distinct topology–operating-point combinations. [Full timings](results/scaling/timings.csv) · [Case sources](data/README.md)
 
 | Electrical test case | Energized buses | Passing / tested | Warm time, s |
@@ -58,7 +90,7 @@ The table gives the largest batch tested for each topology on one TPU v5e. Small
 
 ## Reproduce the comparisons
 
-The Colab notebook starts with the 14-bus example. Its optional paired benchmark generates the inputs, computes Julia reference solutions, runs both timers and checks each paired voltage change. Use a TPU runtime for that timing. Select the full 1,024-state experiment to reproduce the table. [Open the notebook](notebooks/TPU_ACPF.ipynb)
+The Colab notebook starts with the 14-bus example and has a menu for all nine conventional cases. Its optional paired benchmark generates the inputs, computes Julia reference solutions, runs both timers and checks each paired voltage change. Use a TPU runtime for that timing. Select the full 1,024-state experiment to reproduce the table. [Open the notebook](notebooks/TPU_ACPF.ipynb)
 
 On a local installation with Julia 1.10.14, run the conventional suite from the repository root. Each input is hashed and consumed by both implementations. Results include voltage magnitudes and angles, branch-terminal P and Q, slack injections and AC mismatch. `--require-platform cpu` runs the same checks on JAX CPU.
 
@@ -67,6 +99,14 @@ julia --project=julia -e 'using Pkg; Pkg.instantiate()'
 python benchmarks/prepare.py --work work/conventional
 julia --project=julia julia/reference.jl work/conventional
 python benchmarks/compare.py --work work/conventional --out runs/conventional --modes refined --require-platform tpu
+```
+
+To run the five additional cases, use the same Julia reference step after preparing the inputs below. The reported comparison used `--require-platform cpu`.
+
+```bash
+python benchmarks/prepare.py --work work/additional --cases case9 case24_ieee_rts case39 case57 case300
+julia --project=julia julia/reference.jl work/additional
+python benchmarks/compare.py --work work/additional --out runs/additional --modes refined --require-platform cpu
 ```
 
 The large-grid commands below run the 25,000-bus case. Select a different grid with `--grids` and `--grid`. MATPOWER case downloads are verified by SHA-256. Julia reference voltages are generated before device timing.

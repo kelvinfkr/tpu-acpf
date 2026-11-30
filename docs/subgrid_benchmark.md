@@ -24,6 +24,8 @@ python benchmarks/scale_benchmark.py --work work/subgrids --out runs/subgrids \
     --grid activsg70k_subgrid_30000 --batches 1 8 --modes refined --require-backend tpu
 ```
 
+The TPU v5e retest used the first eight profiles of the 32-profile sweep and explicitly required JAX to initialize the TPU backend. Both the one-point and eight-point batches passed Julia comparison. [TPU report](../results/subgrids/activsg70k_subgrid_30000_v5e.json) · [Per-profile comparison](../results/subgrids/activsg70k_subgrid_30000_v5e_profiles.csv)
+
 To reproduce the eight-point T4 run, use a CUDA-enabled JAX installation and the same inputs and Julia reference. The CUDA platform allocator fits the topology matrices on a 15 GiB T4. Turning off GEMM autotuning avoids compiler profiling allocations that exceeded the remaining memory.
 
 ```bash

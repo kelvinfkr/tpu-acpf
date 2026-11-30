@@ -77,7 +77,7 @@ The five additional cases were run on JAX CPU and independently compared with Ju
 
 ![Validated TPU solves per second versus batch size for six topologies](docs/gallery/throughput.png)
 
-The table gives the largest batch tested for each topology on one TPU v5e. Smaller batch sizes, compilation time, memory, reference timings, alternative solver modes and errors are in the timing file. The six largest batches cover 1,536 distinct topology–operating-point combinations. [Full timings](results/scaling/timings.csv) · [Case sources](data/README.md)
+The original six-topology sweep on one TPU v5e is shown below. The larger 30,000-bus retest follows in [Larger connected subgrids](#larger-connected-subgrids). Smaller batch sizes, compilation time, memory, reference timings, alternative solver modes and errors are in the timing file. The six largest batches cover 1,536 distinct topology–operating-point combinations. [Full timings](results/scaling/timings.csv) · [Case sources](data/README.md)
 
 | Electrical test case | Energized buses | Passing / tested | Warm time, s |
 | --- | ---: | ---: | ---: |
@@ -133,6 +133,8 @@ For the notebook, select a GPU runtime in Colab and set `PLATFORM = "gpu"` befor
 ## Larger connected subgrids
 
 The larger benchmark extracts connected 30,000-, 32,000- or 36,000-bus subgrids of ACTIVSg70k. The extraction replaces each removed branch with a constant complex load at its retained terminal, calibrated from the published network’s base voltages. The resulting topology, injections and bus order are shared by Julia and JAX. Set `SUBGRID_BUSES` in the Colab notebook or use the [reproduction commands](docs/subgrid_benchmark.md).
+
+On one TPU v5e, the 30,000-bus subgrid with 39,284 branches passed Julia PowerModels validation at **all eight operating points**. The warm median was **5.206 s** for eight points and **2.023 s** for one. Topology preparation took 36.15 s. Device memory peaked at **12.94 GiB** against a 15.75 GiB limit. The largest voltage-magnitude difference across the eight points was **4.48 × 10⁻¹² p.u.** [TPU v5e report](results/subgrids/activsg70k_subgrid_30000_v5e.json) · [Per-profile validation](results/subgrids/activsg70k_subgrid_30000_v5e_profiles.csv)
 
 On a single Tesla T4, the 30,000-bus subgrid with 39,284 branches passed the Julia comparison for all eight operating points in the batch. The warm median was **10.732 s** and the maximum voltage-magnitude difference was **4.32 × 10⁻¹² p.u.** The one-point run took 5.791 s. Dense topology preparation took about 124 s on the Colab host. [T4 eight-point report](results/subgrids/activsg70k_subgrid_30000_t4_b8.json) · [T4 one-point report](results/subgrids/activsg70k_subgrid_30000_t4_b1.json)
 

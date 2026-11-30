@@ -128,7 +128,7 @@ python -u benchmarks/demo_batch.py --case case300 --batch 1024 --require-backend
 
 On a Colab NVIDIA Tesla T4, the 300-bus demonstration converged at all 1,024 operating points. The warm median was 0.222 s, the first batch including compilation took 2.038 s, and the maximum AC residual was 2.18 × 10⁻¹² p.u. [T4 command output](results/subgrids/case300_t4.txt)
 
-For the notebook, select a GPU runtime in Colab and set `PLATFORM = "gpu"` before running the first cell. The notebook installs the CUDA JAX plugin. See the [JAX CUDA installation guide](https://docs.jax.dev/en/latest/installation.html#nvidia-gpu) for driver requirements.
+For the notebook, select a GPU runtime in Colab and set `PLATFORM = "gpu"` before running the first cell. The notebook uses Colab’s installed CUDA JAX plugin and installs the CUDA 12 plugin on runtimes that lack one. See the [JAX CUDA installation guide](https://docs.jax.dev/en/latest/installation.html#nvidia-gpu) for driver requirements.
 
 ## Larger connected subgrids
 

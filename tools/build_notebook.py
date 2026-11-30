@@ -60,6 +60,7 @@ def main():
     unpack = '''
     # @title Load the bundled solver and verified inputs
     import base64, hashlib, io, json, os, shutil, subprocess, sys, tarfile, urllib.request
+    from importlib.metadata import distributions
     from pathlib import Path
 
     BUNDLE_SHA = "CHECKSUM"
@@ -72,7 +73,9 @@ def main():
         archive.extractall(ROOT, filter="data")
     packages = ["-r", str(ROOT/"requirements.txt")]
     if PLATFORM == "gpu":
-        packages.append("jax[cuda12]>=0.7.2,<0.12")
+        installed = {d.metadata["Name"].lower().replace("_", "-") for d in distributions() if d.metadata["Name"]}
+        if installed.isdisjoint({"jax-cuda12-plugin", "jax-cuda13-plugin"}):
+            packages.append("jax[cuda12]>=0.7.2,<0.12")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", *packages], check=True)
     sys.path[:0] = [str(ROOT/"src"), str(ROOT)]
     env = {**os.environ, "PYTHONPATH": os.pathsep.join([str(ROOT/"src"), str(ROOT), os.environ.get("PYTHONPATH","")]),

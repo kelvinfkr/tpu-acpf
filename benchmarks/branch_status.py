@@ -136,6 +136,7 @@ def run(work, out, required, repeats):
         operating_states=n,
         solves=2 * n,
         valid=[m["valid"] for m in metrics],
+        backend=dev.platform,
         device=dev.device_kind,
         mode="refined",
         setup_both_s=setup,
@@ -147,7 +148,7 @@ def run(work, out, required, repeats):
         validation=metrics,
         input_sha256=[m["sha256"] for m in meta],
     )
-    (out / "tpu.json").write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
+    (out / ("gpu.json" if dev.platform == "gpu" else "tpu.json")).write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
     print(
         f"{n} paired operating points; both topologies passed; median time {np.median(times):.3f}s; voltage-change range {diff.min():.6g}–{diff.max():.6g} p.u.",
         flush=True,
@@ -159,7 +160,7 @@ if __name__ == "__main__":
     p.add_argument("--work", type=Path, required=True)
     p.add_argument("--out", type=Path)
     p.add_argument("--prepare", action="store_true")
-    p.add_argument("--require-backend", choices=["tpu", "cpu"])
+    p.add_argument("--require-backend", choices=["tpu", "cpu", "gpu"])
     p.add_argument("--repeats", type=int, default=3)
     a = p.parse_args()
     if a.repeats < 1:

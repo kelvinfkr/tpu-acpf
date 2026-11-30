@@ -51,8 +51,10 @@ def main():
     STARTER_CASE = "case14"  # @param ["case9", "case14", "case24_ieee_rts", "case30", "case39", "case57", "case118", "case300", "texas2000"]
     RUN_PAIRED = False  # @param {type:"boolean"}
     FULL_PAIRED = True  # @param {type:"boolean"}
-    PLATFORM = "tpu"  # @param ["tpu", "cpu"]
+    PLATFORM = "tpu"  # @param ["tpu", "gpu", "cpu"]
     JULIA_THREADS = 12  # @param {type:"integer"}
+    SUBGRID_BUSES = 0  # @param [0, 30000, 32000, 36000] {type:"raw"}
+    SUBGRID_PROFILES = 8  # @param {type:"integer"}
     LARGE_GRID = ""  # @param ["", "pegase9241", "activsg10k", "pegase13659", "activsg25k"]
     """)
     unpack = '''
@@ -68,7 +70,10 @@ def main():
     ROOT.mkdir(parents=True, exist_ok=True)
     with tarfile.open(fileobj=io.BytesIO(packed)) as archive:
         archive.extractall(ROOT, filter="data")
-    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", str(ROOT/"requirements.txt")], check=True)
+    packages = ["-r", str(ROOT/"requirements.txt")]
+    if PLATFORM == "gpu":
+        packages.append("jax[cuda12]>=0.7.2,<0.12")
+    subprocess.run([sys.executable, "-m", "pip", "install", "-q", *packages], check=True)
     sys.path[:0] = [str(ROOT/"src"), str(ROOT)]
     env = {**os.environ, "PYTHONPATH": os.pathsep.join([str(ROOT/"src"), str(ROOT), os.environ.get("PYTHONPATH","")]),
            "OPENBLAS_NUM_THREADS":"2", "OMP_NUM_THREADS":"2", "PYTHONUNBUFFERED":"1"}
@@ -96,11 +101,11 @@ def main():
     """)
     cell("markdown", """
     ## Compare with Julia
-    Enable the paired experiment above and run all cells in a Colab TPU runtime. Full mode uses 1,024 matched profiles. The short run uses four. Both codes run on the same host and compute each pair’s maximum change in bus voltage magnitude. The 25,000-bus option needs sufficient device and host memory.
+    Enable the paired experiment above, select TPU or GPU in Colab, and match PLATFORM to that runtime. Full mode uses 1,024 matched profiles. The short run uses four. Both codes run on the same host and compute each pair’s maximum change in bus voltage magnitude. The 25,000-bus option needs sufficient device and host memory.
     """)
     cell("code", """
     # @title Prepare Julia 1.10.14 for the optional experiments
-    if RUN_PAIRED or LARGE_GRID:
+    if RUN_PAIRED or LARGE_GRID or SUBGRID_BUSES:
         if jax.default_backend() != PLATFORM:
             raise RuntimeError(f"Select a {PLATFORM} runtime or change PLATFORM to {jax.default_backend()}.")
         if JULIA_THREADS < 1:
@@ -135,7 +140,7 @@ def main():
         julia_run(4, ROOT/"julia/scale_reference.jl", work/"texas2000", work/"texas_branch1893_open")
         python("branch_status.py", "--work", work, "--out", out, "--require-backend", PLATFORM)
         julia_run(min(JULIA_THREADS, os.cpu_count() or 1), ROOT/"julia/paired_timing.jl", work, out/"julia.json")
-        accelerator, cpu = [json.loads((out/name).read_text()) for name in ("tpu.json", "julia.json")]
+        accelerator, cpu = [json.loads((out/name).read_text()) for name in ("gpu.json" if PLATFORM == "gpu" else "tpu.json", "julia.json")]
         n = accelerator["operating_states"]
         assert cpu["profiles_sha256"] == accelerator["input_sha256"][0]["profiles.json"]
         assert cpu["network_sha256"] == [h["network.json"] for h in accelerator["input_sha256"]]
@@ -158,6 +163,25 @@ def main():
         report = json.loads((out/(LARGE_GRID+".json")).read_text())
         for row in report["rows"]:
             print(row["batch"], "profiles |", row["valid"], "passed |", row["median_s"], "seconds")
+    """)
+    cell("code", """
+    # @title Optional connected subgrid of ACTIVSg70k
+    if SUBGRID_BUSES:
+        work, source, out = ROOT/"work/subgrids", ROOT/"work/activsg70k", ROOT/"runs/subgrids"
+        source.mkdir(parents=True, exist_ok=True)
+        target = source/"case_ACTIVSg70k.m"
+        if not target.exists():
+            urllib.request.urlretrieve("https://raw.githubusercontent.com/MATPOWER/matpower/8.1/data/" + target.name, target)
+        with target.open("rb") as stream:
+            if hashlib.file_digest(stream, "sha256").hexdigest() != "5df8c785c75f174555d307e05ae279c51f888ebbd85c469dab3265baf3e96293":
+                raise ValueError("Unexpected MATPOWER source SHA-256")
+        julia_run(1, "-e", 'include(ARGS[1]); loadcase(ARGS[2])', ROOT/"julia/scale_reference.jl", source)
+        python("subgrid_inputs.py", "--source", source, "--work", work, "--sizes", SUBGRID_BUSES,
+               "--batches", *sorted({1, SUBGRID_PROFILES}))
+        grid = f"activsg70k_subgrid_{SUBGRID_BUSES}"
+        julia_run(1, ROOT/"julia/scale_reference.jl", work/grid)
+        python("scale_benchmark.py", "--work", work, "--out", out, "--grid", grid,
+               "--modes", "refined", "--require-backend", PLATFORM)
     """)
     doc = dict(nbformat=4, nbformat_minor=5, cells=cells,
                metadata={"colab":{"name":"TPU_ACPF.ipynb"}, "kernelspec":{

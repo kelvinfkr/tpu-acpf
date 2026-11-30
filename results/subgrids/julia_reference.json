@@ -1,0 +1,68 @@
+[
+  {
+    "source": "MATPOWER 8.1 case_ACTIVSg70k.m",
+    "source_sha256": "5df8c785c75f174555d307e05ae279c51f888ebbd85c469dab3265baf3e96293",
+    "selection": "Breadth-first from reference bus, with ascending bus IDs within each neighbor list",
+    "source_buses": 70000,
+    "retained_buses": 30000,
+    "retained_branches": 39284,
+    "cut_branches": 2134,
+    "active_injection_half_span": 0.04,
+    "reactive_injection_half_span": 0.05,
+    "seed": 7226,
+    "case": "activsg70k_subgrid_30000",
+    "profiles": 32,
+    "julia_valid": 32,
+    "julia": "1.10.14",
+    "powermodels": "0.21.5",
+    "input_and_reference_hashes": {
+      "profiles.json": "9b335a2340877924c6e4f15148ec541b94e96f34b7c6d3070b151b22351388c7",
+      "julia_v.f64": "05f56257492b2d2ec85ff0976d544052154cc4687120c62acf6774b1e04c2610",
+      "network.json": "31c5888545ab1a60ed4e1e0672c1ad0089db4d041fb91d139e12e58b92ab317d"
+    }
+  },
+  {
+    "source": "MATPOWER 8.1 case_ACTIVSg70k.m",
+    "source_sha256": "5df8c785c75f174555d307e05ae279c51f888ebbd85c469dab3265baf3e96293",
+    "selection": "Breadth-first from reference bus, with ascending bus IDs within each neighbor list",
+    "source_buses": 70000,
+    "retained_buses": 32000,
+    "retained_branches": 41929,
+    "cut_branches": 2042,
+    "active_injection_half_span": 0.04,
+    "reactive_injection_half_span": 0.05,
+    "seed": 7226,
+    "case": "activsg70k_subgrid_32000",
+    "profiles": 32,
+    "julia_valid": 32,
+    "julia": "1.10.14",
+    "powermodels": "0.21.5",
+    "input_and_reference_hashes": {
+      "profiles.json": "9b335a2340877924c6e4f15148ec541b94e96f34b7c6d3070b151b22351388c7",
+      "julia_v.f64": "fba2cb3ef2f7c375709a6402db5e49676e3b219f8cba717f80ff21eec63a65c5",
+      "network.json": "e310f234200a5deb0152ab7283baa62c7b9aea6a6976952fa83abee362259dc7"
+    }
+  },
+  {
+    "source": "MATPOWER 8.1 case_ACTIVSg70k.m",
+    "source_sha256": "5df8c785c75f174555d307e05ae279c51f888ebbd85c469dab3265baf3e96293",
+    "selection": "Breadth-first from reference bus, with ascending bus IDs within each neighbor list",
+    "source_buses": 70000,
+    "retained_buses": 36000,
+    "retained_branches": 47237,
+    "cut_branches": 1970,
+    "active_injection_half_span": 0.04,
+    "reactive_injection_half_span": 0.05,
+    "seed": 7226,
+    "case": "activsg70k_subgrid_36000",
+    "profiles": 32,
+    "julia_valid": 32,
+    "julia": "1.10.14",
+    "powermodels": "0.21.5",
+    "input_and_reference_hashes": {
+      "profiles.json": "9b335a2340877924c6e4f15148ec541b94e96f34b7c6d3070b151b22351388c7",
+      "julia_v.f64": "e30af1316c40da4b51bcbfc007aef132f55d588d66d222f760771d6ab7cb3364",
+      "network.json": "35391929e7fffe0d93058f9e846dc45b8ecb17bbb87b29946ef12a932f617291"
+    }
+  }
+]

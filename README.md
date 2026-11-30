@@ -1,6 +1,6 @@
 # TPU-ACPF
 
-TPU-ACPF solves balanced, steady-state AC power flow for batches of operating points. It reuses the network matrices across a batch, updates voltages in FP32 on a tensor processing unit and evaluates the nonlinear AC residual in FP64 on the host. A user can supply a new network or change the injections on a prepared one.
+TPU-ACPF solves balanced, steady-state AC power flow for batches of operating points. It reuses the network matrices across a batch, updates voltages in FP32 on a TPU or a CUDA GPU and evaluates the nonlinear AC residual in FP64 on the host. A user can supply a new network or change the injections on a prepared one.
 
 [Colab notebook](https://colab.research.google.com/github/kelvinfkr/tpu-acpf/blob/main/notebooks/TPU_ACPF.ipynb) · [Downloadable notebook](notebooks/TPU_ACPF.ipynb) · [Software citation](CITATION.cff)
 
@@ -116,6 +116,21 @@ python benchmarks/scale_inputs.py --work work/scale --grids activsg25k
 julia -t4 --project=julia julia/scale_reference.jl work/scale/activsg25k
 python benchmarks/scale_benchmark.py --work work/scale --grid activsg25k --out runs/scale --modes refined --require-backend tpu
 ```
+
+## NVIDIA GPU
+
+Install the CUDA extra on a Linux NVIDIA host. The GPU and TPU entry points use the same JAX solver and host-side FP64 residual checks. The backend flag requires an actual GPU.
+
+```bash
+python -m pip install -e '.[bench,cuda12]'
+python -u benchmarks/demo_batch.py --case case300 --batch 1024 --require-backend gpu
+```
+
+For the notebook, select a GPU runtime in Colab and set `PLATFORM = "gpu"` before running the first cell. The notebook installs the CUDA JAX plugin. See the [JAX CUDA installation guide](https://docs.jax.dev/en/latest/installation.html#nvidia-gpu) for driver requirements.
+
+## Larger connected subgrids
+
+The larger benchmark extracts connected 30,000-, 32,000- or 36,000-bus subgrids of ACTIVSg70k. The extraction replaces each removed branch with a constant complex load at its retained terminal, calibrated from the published network’s base voltages. The resulting topology, injections and bus order are shared by Julia and JAX. Set `SUBGRID_BUSES` in the Colab notebook or use the [reproduction commands](docs/subgrid_benchmark.md).
 
 ## Citation
 

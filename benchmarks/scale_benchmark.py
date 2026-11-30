@@ -149,7 +149,7 @@ def benchmark(folder, out, grid, batches, modes, repeats, backend, threads):
     net = Network.read(json.loads((folder / "network.json").read_text()))
     network_s = perf_counter() - start
     if not net.connected or list(net.bus) != refmeta["ordered_bus_ids"]:
-        raise ValueError("Julia/TPU network IDs or connectivity differ")
+        raise ValueError("Julia and JAX network IDs or connectivity differ")
     batch_sizes = batches or json.loads((folder / "batches.json").read_text())
     if min(batch_sizes) < 1 or max(batch_sizes) > len(scales):
         raise ValueError("Invalid batch size")
@@ -173,6 +173,7 @@ def benchmark(folder, out, grid, batches, modes, repeats, backend, threads):
             "grid": grid,
             "buses": n,
             "branches": len(net.branch),
+            "backend": device.platform,
             "device": device.device_kind,
             "device_count": len(jax.devices()),
             "jax": jax.__version__,
@@ -281,7 +282,7 @@ if __name__ == "__main__":
     )
     p.add_argument("--repeats", type=int, default=3)
     p.add_argument("--blas-threads", type=int, default=2)
-    p.add_argument("--require-backend", choices=["cpu", "tpu"])
+    p.add_argument("--require-backend", choices=["cpu", "tpu", "gpu"])
     args = p.parse_args()
     if args.repeats < 1 or args.blas_threads < 1:
         p.error("Repeats and BLAS threads must be positive")

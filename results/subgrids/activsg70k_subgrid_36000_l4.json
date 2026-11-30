@@ -1,0 +1,121 @@
+{
+  "grid": "activsg70k_subgrid_36000",
+  "buses": 36000,
+  "branches": 47237,
+  "backend": "gpu",
+  "device": "NVIDIA L4",
+  "device_count": 1,
+  "jax": "0.11.1",
+  "jaxlib": "0.11.1",
+  "numpy": "2.4.6",
+  "scipy": "1.16.3",
+  "system": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "cpu_threads_available": 12,
+  "blas_threads": 2,
+  "jax_init_s": 0.47679229499999565,
+  "network_read_s": 1.3951821990000326,
+  "setup": {
+    "formation_s": 0.013501453999992918,
+    "ybus_upload_s": 8.355392695999967,
+    "inverse": {
+      "active": {
+        "sparse_lu_s": 0.07343705499999942,
+        "inverse_columns_s": 55.83577289599987,
+        "upload_s": 1.1372441959999833
+      },
+      "reactive": {
+        "sparse_lu_s": 0.06691888899990772,
+        "inverse_columns_s": 46.025648421999904,
+        "upload_s": 0.9345098329999928
+      }
+    },
+    "lu_matrix_upload_s": 0,
+    "total_s": 112.44465456600005
+  },
+  "hbm_limit_bytes": null,
+  "julia": {
+    "first_s": 2.70625768,
+    "serial_ms_p95": 3175.6519926499996,
+    "serial_valid_per_s": 0.3580448254612191,
+    "thread_count": 1,
+    "threaded_s": 20.667421294,
+    "threaded_valid_per_s": 0.38708264017061944,
+    "sha256": {
+      "profiles.json": "b3e82e49ba01fad45fcf49bbc3b0e076ccff46743a09c9748eaadfa888376b9f",
+      "julia_v.f64": "8ec48d6ea5b623073a2528850059f83085dffca8ba3433a05f1cd54f75abf3e1",
+      "network.json": "e63f20d421cb5ea8b5616a82090ce17ce5381b0f9a7b9f586892b35317ff02a6"
+    },
+    "buses": 36000,
+    "steady_serial_total_s": 22.343571059,
+    "powermodels": "0.21.5",
+    "serial_ms_median": 2740.4704469999997,
+    "profiles": 8,
+    "julia": "1.10.14",
+    "threaded_profiles": 8
+  },
+  "julia_converged": 8,
+  "thresholds": {
+    "vm_max_pu": 0.0001,
+    "angle_max_deg": 0.01,
+    "p_flow_max_mw": 0.25,
+    "q_flow_max_mvar": 0.25,
+    "slack_p_error_mw": 0.25,
+    "slack_q_error_mvar": 0.25,
+    "mismatch_max_pu": 0.001
+  },
+  "repetitions": 3,
+  "rows": [
+    {
+      "batch": 1,
+      "mode": "refined",
+      "compile_s": 0.656169939999927,
+      "first_after_compile_s": 8.696819178000169,
+      "warm_s": [
+        8.642793648999941,
+        8.64278772900002,
+        8.642299850999962
+      ],
+      "median_s": 8.64278772900002,
+      "per_s": 0.11570340859403487,
+      "valid_per_s": 0.11570340859403487,
+      "process_peak_rss_bytes": 19410694144,
+      "hbm_peak_bytes": null,
+      "hbm_live_bytes": null,
+      "valid": 1,
+      "julia_valid": 1,
+      "nonfinite": 0,
+      "threshold_violations": {
+        "vm_max_pu": 0,
+        "angle_max_deg": 0,
+        "p_flow_max_mw": 0,
+        "q_flow_max_mvar": 0,
+        "slack_p_error_mw": 0,
+        "slack_q_error_mvar": 0,
+        "mismatch_max_pu": 0
+      },
+      "worst": {
+        "vm_max_pu": 3.561595462997502e-13,
+        "angle_max_deg": 4.786380854404431e-11,
+        "p_flow_max_mw": 1.6303403072015499e-9,
+        "q_flow_max_mvar": 6.238205915373718e-10,
+        "slack_p_error_mw": 1.6303403072015499e-9,
+        "slack_q_error_mvar": 3.3644198538240744e-10,
+        "mismatch_max_pu": 3.587351961288815e-12,
+        "julia_mismatch_max_pu": 6.242145689228096e-12
+      }
+    }
+  ],
+  "experiment_environment": {
+    "XLA_FLAGS": "--xla_gpu_autotune_level=0",
+    "XLA_PYTHON_CLIENT_ALLOCATOR": "platform",
+    "XLA_PYTHON_CLIENT_PREALLOCATE": "false"
+  },
+  "attempts": [
+    {
+      "batch": 8,
+      "status": "out_of_memory",
+      "stage": "jit_iterate execution",
+      "failed_allocation_gib": 4.83
+    }
+  ]
+}

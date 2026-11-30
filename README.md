@@ -136,6 +136,10 @@ The larger benchmark extracts connected 30,000-, 32,000- or 36,000-bus subgrids 
 
 On a single Tesla T4, the 30,000-bus subgrid with 39,284 branches passed the Julia comparison for all eight operating points in the batch. The warm median was **10.732 s** and the maximum voltage-magnitude difference was **4.32 × 10⁻¹² p.u.** The one-point run took 5.791 s. Dense topology preparation took about 124 s on the Colab host. [T4 eight-point report](results/subgrids/activsg70k_subgrid_30000_t4_b8.json) · [T4 one-point report](results/subgrids/activsg70k_subgrid_30000_t4_b1.json)
 
+On one NVIDIA L4, the 36,000-bus subgrid with 47,237 branches passed the Julia comparison for one operating point in **8.643 s** after warm-up. The eight-point run reached the memory limit during execution. [L4 36,000-bus report](results/subgrids/activsg70k_subgrid_36000_l4.json)
+
+The sparse FP64 CPU solver also passed all eight Julia comparisons on a subgrid with exactly **80,000 in-service branches** and 63,109 buses, with a warm median of **2.207 s** for the batch. [80,000-branch report](results/subgrids/activsg70k_subgrid_63109_cpu_sparse.json)
+
 The full ACTIVSg70k case was also run using a sparse FP64 CPU solver. All eight operating points passed Julia comparison on the connected 70,000-bus network with 88,207 energized branches. The median for the eight-point batch was **2.293 s** and the largest voltage-magnitude difference was **9.54 × 10⁻¹² p.u.** The 36,000-bus subgrid passed all 32 CPU comparisons. [Full-network record](results/subgrids/activsg70k_cpu_sparse.json) · [Subgrid record](results/subgrids/activsg70k_subgrid_36000_cpu_sparse.json)
 
 ## Citation

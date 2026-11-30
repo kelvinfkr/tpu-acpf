@@ -47,3 +47,8 @@ python -c 'import json,pathlib; p=pathlib.Path("work/subgrids/activsg70k_subgrid
 julia --project=julia julia/scale_reference.jl work/activsg70k
 python benchmarks/sparse_cpu_check.py work/activsg70k --out runs/activsg70k_cpu_sparse.json
 ```
+
+
+The same sparse CPU comparison accepts the connected 63,109-bus subgrid with exactly 80,000 in-service branches. Generate it from the normalized source with `--sizes 63109 --batches 1 8`, then run Julia and the sparse comparison on the resulting directory. [80,000-branch reference comparison](../results/subgrids/activsg70k_subgrid_63109_cpu_sparse.json)
+
+In the refined accelerator backend the four dense FP32 matrices occupy `4 * (2*N² + (N-1)² + N_PQ²)` bytes. The 80,000-branch subgrid needs 57.02 GiB for those matrices alone. The full 88,207-branch case needs 70.07 GiB. Compiler and device workspaces add to those figures.

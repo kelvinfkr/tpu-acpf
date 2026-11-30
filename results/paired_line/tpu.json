@@ -1,0 +1,89 @@
+{
+  "synthetic_line_id": "1893",
+  "buses": 1910,
+  "operating_states": 1024,
+  "solves": 2048,
+  "valid": [
+    1024,
+    1024
+  ],
+  "device": "TPU v5 lite",
+  "mode": "refined",
+  "setup_both_s": 0.3184747409995907,
+  "first_pair_s_including_compile": 22.28462317999947,
+  "warm_pair_s": [
+    1.3068611640001109,
+    1.313143843999569,
+    1.321416472999772
+  ],
+  "median_pair_s": 1.313143843999569,
+  "max_abs_delta_vm_quantiles_pu": [
+    0.015374131437035032,
+    0.017003108982924564,
+    0.0181976599391108,
+    0.018615268995456402
+  ],
+  "delta_comparison_max_error_pu": 6.967759702547482e-13,
+  "validation": [
+    {
+      "valid": 1024,
+      "julia_valid": 1024,
+      "nonfinite": 0,
+      "threshold_violations": {
+        "vm_max_pu": 0,
+        "angle_max_deg": 0,
+        "p_flow_max_mw": 0,
+        "q_flow_max_mvar": 0,
+        "slack_p_error_mw": 0,
+        "slack_q_error_mvar": 0,
+        "mismatch_max_pu": 0
+      },
+      "worst": {
+        "vm_max_pu": 3.102551549005739e-11,
+        "angle_max_deg": 3.980617403798758e-09,
+        "p_flow_max_mw": 8.263150164111721e-08,
+        "q_flow_max_mvar": 5.586411333524666e-08,
+        "slack_p_error_mw": 8.263150164111721e-08,
+        "slack_q_error_mvar": 4.6053827418290894e-08,
+        "mismatch_max_pu": 1.833915453274872e-12,
+        "julia_mismatch_max_pu": 9.6877577466144e-10
+      }
+    },
+    {
+      "valid": 1024,
+      "julia_valid": 1024,
+      "nonfinite": 0,
+      "threshold_violations": {
+        "vm_max_pu": 0,
+        "angle_max_deg": 0,
+        "p_flow_max_mw": 0,
+        "q_flow_max_mvar": 0,
+        "slack_p_error_mw": 0,
+        "slack_q_error_mvar": 0,
+        "mismatch_max_pu": 0
+      },
+      "worst": {
+        "vm_max_pu": 3.816946758661288e-12,
+        "angle_max_deg": 1.3661821936767775e-09,
+        "p_flow_max_mw": 5.931077851073496e-08,
+        "q_flow_max_mvar": 5.049747286989259e-08,
+        "slack_p_error_mw": 5.931077851073496e-08,
+        "slack_q_error_mvar": 3.9123904116422636e-08,
+        "mismatch_max_pu": 1.809403964788474e-12,
+        "julia_mismatch_max_pu": 9.5814368851405e-10
+      }
+    }
+  ],
+  "input_sha256": [
+    {
+      "profiles.json": "548b30b1c2856e18ea698a6766ffc0284cd6c935550c48fd4bbdfb3cc5c820ff",
+      "julia_v.f64": "c4ee0b9cf0892fd108b4e73d0a77d116b666511a2d8728443893e8753e3846f6",
+      "network.json": "6d8ca2f3f3aa572ce27f5b2c3e8c7661b2b0315f380432006e1896a287f28744"
+    },
+    {
+      "profiles.json": "548b30b1c2856e18ea698a6766ffc0284cd6c935550c48fd4bbdfb3cc5c820ff",
+      "julia_v.f64": "2d08d2f18b0f07ec1725e99e4e7267539d6e70a96f788a4071f0783859cf04af",
+      "network.json": "1eb89c7d37e871690aec4d05ef57c7b9e92111ea9c99ebdff9850b1f557d353f"
+    }
+  ]
+}

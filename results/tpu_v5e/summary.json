@@ -1,0 +1,359 @@
+{
+  "backend": "tpu",
+  "devices": [
+    "TPU v5 lite"
+  ],
+  "jax": "0.11.2",
+  "jaxlib": "0.11.2",
+  "python": "3.13.18",
+  "numpy": "2.4.6",
+  "scipy": "1.16.3",
+  "julia": "1.10.14",
+  "powermodels": "0.21.5",
+  "limits": {
+    "vm_max_pu": 0.0001,
+    "angle_max_deg": 0.01,
+    "p_flow_max_mw": 0.25,
+    "q_flow_max_mvar": 0.25,
+    "slack_p_error_mw": 0.25,
+    "slack_q_error_mvar": 0.25,
+    "mismatch_max_pu": 0.001
+  },
+  "counts": {
+    "original": {
+      "disconnected": 4,
+      "out_of_tolerance": 1,
+      "pass": 83
+    },
+    "original_lu": {
+      "disconnected": 4,
+      "out_of_tolerance": 64,
+      "pass": 20
+    },
+    "lu_high": {
+      "disconnected": 4,
+      "out_of_tolerance": 1,
+      "pass": 83
+    },
+    "centered": {
+      "disconnected": 4,
+      "pass": 84
+    },
+    "refined": {
+      "disconnected": 4,
+      "pass": 84
+    }
+  },
+  "worst": {
+    "original": {
+      "vm_max_pu": {
+        "value": 0.0030870054176057593,
+        "grid": "texas2000",
+        "scenario": "stress",
+        "p95_scenario_max": 1.553872210940943e-06
+      },
+      "angle_max_deg": {
+        "value": 1.2174280287796033,
+        "grid": "texas2000",
+        "scenario": "stress",
+        "p95_scenario_max": 0.0009195800815400215
+      },
+      "p_flow_max_mw": {
+        "value": 17.505250203535994,
+        "grid": "texas2000",
+        "scenario": "stress",
+        "p95_scenario_max": 0.03182847531909337
+      },
+      "q_flow_max_mvar": {
+        "value": 46.18537492272452,
+        "grid": "texas2000",
+        "scenario": "stress",
+        "p95_scenario_max": 0.022849806399548093
+      },
+      "slack_p_error_mw": {
+        "value": 17.505250203536704,
+        "grid": "texas2000",
+        "scenario": "stress",
+        "p95_scenario_max": 0.031828475316180146
+      },
+      "slack_q_error_mvar": {
+        "value": 46.185374922724165,
+        "grid": "texas2000",
+        "scenario": "stress",
+        "p95_scenario_max": 0.018623537490225467
+      },
+      "mismatch_max_pu": {
+        "value": 0.09085097684885855,
+        "grid": "texas2000",
+        "scenario": "stress",
+        "p95_scenario_max": 0.000396541455128449
+      },
+      "phasor_max_pu": {
+        "value": 0.019182892314886794,
+        "grid": "texas2000",
+        "scenario": "stress",
+        "p95_scenario_max": 1.6435421381961816e-05
+      },
+      "overload_disagreements": {
+        "value": 1,
+        "grid": "texas2000",
+        "scenario": "stress",
+        "p95_scenario_max": 0.0
+      },
+      "undervoltage_disagreements": {
+        "value": 0,
+        "grid": "case118",
+        "scenario": "base",
+        "p95_scenario_max": 0.0
+      }
+    },
+    "original_lu": {
+      "vm_max_pu": {
+        "value": 0.08635535392810945,
+        "grid": "texas2000",
+        "scenario": "pv_setpoint",
+        "p95_scenario_max": 0.08574003494027062
+      },
+      "angle_max_deg": {
+        "value": 3.4161260576178822,
+        "grid": "texas2000",
+        "scenario": "heavy",
+        "p95_scenario_max": 2.7542541684370287
+      },
+      "p_flow_max_mw": {
+        "value": 381.33540002404214,
+        "grid": "texas2000",
+        "scenario": "reactive_load",
+        "p95_scenario_max": 301.9661950094008
+      },
+      "q_flow_max_mvar": {
+        "value": 739.7140951662966,
+        "grid": "texas2000",
+        "scenario": "sample_04",
+        "p95_scenario_max": 657.2728117294614
+      },
+      "slack_p_error_mw": {
+        "value": 44.31032987100316,
+        "grid": "texas2000",
+        "scenario": "base",
+        "p95_scenario_max": 20.6412385614841
+      },
+      "slack_q_error_mvar": {
+        "value": 19.10411589277303,
+        "grid": "texas2000",
+        "scenario": "base",
+        "p95_scenario_max": 17.859431341952533
+      },
+      "mismatch_max_pu": {
+        "value": 15.643128163767907,
+        "grid": "texas2000",
+        "scenario": "sample_02",
+        "p95_scenario_max": 11.306542449945482
+      },
+      "phasor_max_pu": {
+        "value": 0.10318370734319948,
+        "grid": "texas2000",
+        "scenario": "heavy",
+        "p95_scenario_max": 0.09795105251450376
+      },
+      "overload_disagreements": {
+        "value": 17,
+        "grid": "texas2000",
+        "scenario": "stress",
+        "p95_scenario_max": 5.849999999999994
+      },
+      "undervoltage_disagreements": {
+        "value": 155,
+        "grid": "texas2000",
+        "scenario": "stress",
+        "p95_scenario_max": 0.0
+      }
+    },
+    "lu_high": {
+      "vm_max_pu": {
+        "value": 0.006345591347476587,
+        "grid": "texas2000",
+        "scenario": "stress",
+        "p95_scenario_max": 1.6068876189712082e-06
+      },
+      "angle_max_deg": {
+        "value": 2.403039585667093,
+        "grid": "texas2000",
+        "scenario": "stress",
+        "p95_scenario_max": 0.0014115415503348921
+      },
+      "p_flow_max_mw": {
+        "value": 34.79181815560182,
+        "grid": "texas2000",
+        "scenario": "stress",
+        "p95_scenario_max": 0.04247633723634784
+      },
+      "q_flow_max_mvar": {
+        "value": 89.70975903779284,
+        "grid": "texas2000",
+        "scenario": "stress",
+        "p95_scenario_max": 0.024129424338448086
+      },
+      "slack_p_error_mw": {
+        "value": 34.79181815560253,
+        "grid": "texas2000",
+        "scenario": "stress",
+        "p95_scenario_max": 0.04247633725073633
+      },
+      "slack_q_error_mvar": {
+        "value": 89.70975903779248,
+        "grid": "texas2000",
+        "scenario": "stress",
+        "p95_scenario_max": 0.014921400368378399
+      },
+      "mismatch_max_pu": {
+        "value": 0.17802473929562723,
+        "grid": "texas2000",
+        "scenario": "stress",
+        "p95_scenario_max": 0.00047416538840546266
+      },
+      "phasor_max_pu": {
+        "value": 0.037681148815742214,
+        "grid": "texas2000",
+        "scenario": "stress",
+        "p95_scenario_max": 2.519046168497216e-05
+      },
+      "overload_disagreements": {
+        "value": 1,
+        "grid": "texas2000",
+        "scenario": "stress",
+        "p95_scenario_max": 0.0
+      },
+      "undervoltage_disagreements": {
+        "value": 0,
+        "grid": "case118",
+        "scenario": "base",
+        "p95_scenario_max": 0.0
+      }
+    },
+    "centered": {
+      "vm_max_pu": {
+        "value": 2.0687073178926596e-06,
+        "grid": "texas2000",
+        "scenario": "stress",
+        "p95_scenario_max": 2.0773590476141856e-07
+      },
+      "angle_max_deg": {
+        "value": 0.001561176066577712,
+        "grid": "texas2000",
+        "scenario": "stress",
+        "p95_scenario_max": 0.00017314935061073328
+      },
+      "p_flow_max_mw": {
+        "value": 0.02719921674625425,
+        "grid": "texas2000",
+        "scenario": "stress",
+        "p95_scenario_max": 0.005520837957000421
+      },
+      "q_flow_max_mvar": {
+        "value": 0.06277884964802638,
+        "grid": "texas2000",
+        "scenario": "stress",
+        "p95_scenario_max": 0.0030965500477897452
+      },
+      "slack_p_error_mw": {
+        "value": 0.02307712200284584,
+        "grid": "texas2000",
+        "scenario": "stress",
+        "p95_scenario_max": 0.00287054223075955
+      },
+      "slack_q_error_mvar": {
+        "value": 0.06277884964838165,
+        "grid": "texas2000",
+        "scenario": "stress",
+        "p95_scenario_max": 0.0018335467652363865
+      },
+      "mismatch_max_pu": {
+        "value": 0.0007247179412882023,
+        "grid": "texas2000",
+        "scenario": "stress",
+        "p95_scenario_max": 8.978287364506322e-05
+      },
+      "phasor_max_pu": {
+        "value": 2.8153188712245574e-05,
+        "grid": "texas2000",
+        "scenario": "stress",
+        "p95_scenario_max": 3.0472044452945787e-06
+      },
+      "overload_disagreements": {
+        "value": 0,
+        "grid": "case118",
+        "scenario": "base",
+        "p95_scenario_max": 0.0
+      },
+      "undervoltage_disagreements": {
+        "value": 0,
+        "grid": "case118",
+        "scenario": "base",
+        "p95_scenario_max": 0.0
+      }
+    },
+    "refined": {
+      "vm_max_pu": {
+        "value": 3.0229152514493762e-12,
+        "grid": "case14",
+        "scenario": "sample_00",
+        "p95_scenario_max": 9.891754082502756e-13
+      },
+      "angle_max_deg": {
+        "value": 1.253925997074291e-09,
+        "grid": "texas2000",
+        "scenario": "stress",
+        "p95_scenario_max": 1.3871244048521015e-10
+      },
+      "p_flow_max_mw": {
+        "value": 2.1024959551141364e-08,
+        "grid": "texas2000",
+        "scenario": "stress",
+        "p95_scenario_max": 1.3178558244675275e-09
+      },
+      "q_flow_max_mvar": {
+        "value": 5.681144443769881e-08,
+        "grid": "texas2000",
+        "scenario": "stress",
+        "p95_scenario_max": 2.0043787463119855e-09
+      },
+      "slack_p_error_mw": {
+        "value": 2.1025670093877125e-08,
+        "grid": "texas2000",
+        "scenario": "stress",
+        "p95_scenario_max": 1.6599210894696621e-09
+      },
+      "slack_q_error_mvar": {
+        "value": 5.681108916633093e-08,
+        "grid": "texas2000",
+        "scenario": "stress",
+        "p95_scenario_max": 6.115186135247084e-10
+      },
+      "mismatch_max_pu": {
+        "value": 1.2287501286734562e-10,
+        "grid": "texas2000",
+        "scenario": "stress",
+        "p95_scenario_max": 9.223371544074924e-13
+      },
+      "phasor_max_pu": {
+        "value": 2.1396457150084576e-11,
+        "grid": "texas2000",
+        "scenario": "stress",
+        "p95_scenario_max": 2.4040205927459423e-12
+      },
+      "overload_disagreements": {
+        "value": 0,
+        "grid": "case118",
+        "scenario": "base",
+        "p95_scenario_max": 0.0
+      },
+      "undervoltage_disagreements": {
+        "value": 0,
+        "grid": "case118",
+        "scenario": "base",
+        "p95_scenario_max": 0.0
+      }
+    }
+  }
+}

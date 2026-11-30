@@ -1,2 +1,82 @@
-# tpu-acpf
-Batched AC power flow on tensor processing units with Julia PowerModels benchmarks.
+# TPU-ACPF
+
+TPU-ACPF solves balanced, steady-state AC power flow for batches of operating points. It reuses the network matrices across a batch, updates voltages in FP32 on a tensor processing unit and evaluates the nonlinear AC residual in FP64 on the host. A user can supply a new network or change the injections on a prepared one.
+
+[Colab notebook](https://colab.research.google.com/github/kelvinfkr/tpu-acpf/blob/main/notebooks/TPU_ACPF.ipynb) · [Downloadable notebook](notebooks/TPU_ACPF.ipynb) · [Software citation](CITATION.cff)
+
+## First solve
+
+With Python 3.11 or later, run `python -m pip install -e '.[bench]'` from a checkout. The example runs on a CPU or on a TPU runtime with TPU-enabled JAX. The notebook includes the code and the electrical test case. A reader with repository access can also download the notebook and upload it directly to Colab.
+
+```python
+from benchmarks.prepare import base_case
+from tpu_acpf import PowerFlow
+
+solver = PowerFlow(base_case("case14"))
+loading = [0.95, 1.00, 1.05]
+result = solver.solve(
+    p=[solver.base_p * scale for scale in loading],
+    q=[solver.base_q * scale for scale in loading],
+)
+print(result.converged, result.max_mismatch_pu)
+print(solver.bus_ids, abs(result.voltage[1]))
+print(solver.branch_ids, solver.branch_flows(result.voltage[1]))
+```
+
+Pass a single-network PowerModels dictionary to `PowerFlow(data)`. Use per-unit injections (generation minus load), angles in radians and normalized transformer taps. Rows of `p` and `q` are operating points. Columns follow the sorted external IDs in `solver.bus_ids`. The solver fixes the reference phasor and PV voltage magnitudes. It solves for non-reference angles and PQ magnitudes. Voltage targets and initial angles come from the case. Branch powers are terminal injections in the order P-from, Q-from, P-to, Q-to, on the case MVA base.
+
+Each batch uses one connected topology with fixed bus types. Prepare a new `PowerFlow` when branch status, taps, shunts or voltage setpoints change. A network split into islands requires separate reference buses and solves. The returned residual and convergence flag identify difficult operating points. Reactive-limit switching, protection and redispatch require an outer model. Dense device matrices use memory proportional to the square of the bus count.
+
+## Comparison with Julia PowerModels
+
+In a paired synthetic-grid test we opened branch 1893 and compared the voltages with that branch in service at each of 1,024 matched operating points. Both implementations returned the AC solutions and computed each pair’s largest absolute change in voltage magnitude across 1,910 energized buses.
+
+| Measured quantity | Result |
+| --- | ---: |
+| AC solves, all validated | 2,048 |
+| One Colab TPU v5e, warm median | 1.313 s |
+| Julia PowerModels 0.21.5, 12 CPU threads on the same host, warm median | 38.444 s |
+| Julia time / TPU time | 29.28× |
+| TPU preparation for both topologies | 0.318 s |
+| First TPU evaluation, including compilation | 22.285 s |
+| Largest difference from Julia in the per-pair voltage-change statistic | 6.97 × 10⁻¹³ p.u. |
+
+Warm medians use three runs. The speed ratio applies to this batch of two topologies and includes the host residuals and the voltage comparison. Batch size, topology, CPU baseline and device affect the ratio. [TPU timings](results/paired_line/tpu.json) · [Julia timings](results/paired_line/julia12.json) · [1,024 paired values](results/paired_line/paired_states.csv)
+
+The conventional suite covers IEEE 14, 30 and 118 buses and the synthetic Texas case. It varies loading, dispatch, reactive demand, PV setpoints, PV/PQ assignments, transformer taps and phase shifts, shunts, initialization and connected branch contingencies. The refined solver passed all 84 connected snapshots against Julia. Both codes identified four deliberately disconnected inputs. The largest bus-voltage magnitude difference was 3.03 × 10⁻¹² p.u. or less, and the largest terminal reactive-flow difference was below 5.69 × 10⁻⁸ MVAr. [Per-scenario comparisons](results/tpu_v5e/scenarios.csv) · [Tolerances and worst cases](results/tpu_v5e/summary.json)
+
+The table gives the largest batch tested for each topology on one TPU v5e. Smaller batch sizes, compilation time, memory, reference timings, alternative solver modes and errors are in the timing file. The six largest batches cover 1,536 distinct topology–operating-point combinations. [Full timings](results/scaling/timings.csv) · [Case sources](data/README.md)
+
+| Electrical test case | Energized buses | Passing / tested | Warm time, s |
+| --- | ---: | ---: | ---: |
+| ACTIVSg2000 | 1,910 | 1,024 / 1,024 | 0.660 |
+| ACTIVSg2000 with one branch open | 1,910 | 64 / 64 | 0.049 |
+| PEGASE 9241 | 9,241 | 128 / 128 | 0.746 |
+| ACTIVSg10k | 10,000 | 128 / 128 | 0.826 |
+| PEGASE 13659 | 13,659 | 128 / 128 | 1.405 |
+| ACTIVSg25k | 25,000 | 64 / 64 | 3.834 |
+
+## Reproduce the comparisons
+
+The Colab notebook starts with the 14-bus example. Its optional paired benchmark generates the inputs, computes Julia reference solutions, runs both timers and checks each paired voltage change. Use a TPU runtime for that timing. Select the full 1,024-state experiment to reproduce the table. [Open the notebook](notebooks/TPU_ACPF.ipynb)
+
+On a local installation with Julia 1.10.14, run the conventional suite from the repository root. Each input is hashed and consumed by both implementations. Results include voltage magnitudes and angles, branch-terminal P and Q, slack injections and AC mismatch. `--require-platform cpu` runs the same checks on JAX CPU.
+
+```bash
+julia --project=julia -e 'using Pkg; Pkg.instantiate()'
+python benchmarks/prepare.py --work work/conventional
+julia --project=julia julia/reference.jl work/conventional
+python benchmarks/compare.py --work work/conventional --out runs/conventional --modes refined --require-platform tpu
+```
+
+The large-grid commands below run the 25,000-bus case. Select a different grid with `--grids` and `--grid`. MATPOWER case downloads are verified by SHA-256. Julia reference voltages are generated before device timing.
+
+```bash
+python benchmarks/scale_inputs.py --work work/scale --grids activsg25k
+julia -t4 --project=julia julia/scale_reference.jl work/scale/activsg25k
+python benchmarks/scale_benchmark.py --work work/scale --grid activsg25k --out runs/scale --modes refined --require-backend tpu
+```
+
+## Citation
+
+TPU-ACPF contributors. *TPU-ACPF: Batched AC power flow on tensor processing units*. Version 0.1.0 (2026). Include the Git commit used for the calculation. [GitHub repository](https://github.com/kelvinfkr/tpu-acpf) · [CITATION.cff](CITATION.cff)

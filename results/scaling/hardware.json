@@ -1,0 +1,8 @@
+{
+  "cpu": "AMD EPYC 7B13",
+  "cpu_model": "x86_64",
+  "logical_cpus": 24,
+  "physical_cores": 12,
+  "host_ram_bytes": 50518466560,
+  "python": "3.13.18"
+}

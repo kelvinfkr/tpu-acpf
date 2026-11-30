@@ -1,0 +1,302 @@
+{
+  "grid": "texas_n1",
+  "buses": 1910,
+  "branches": 3115,
+  "device": "TPU v5 lite",
+  "device_count": 1,
+  "jax": "0.11.2",
+  "jaxlib": "0.11.2",
+  "numpy": "2.4.6",
+  "scipy": "1.16.3",
+  "system": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "cpu_threads_available": 24,
+  "blas_threads": 2,
+  "jax_init_s": 1.5003181540000696,
+  "network_read_s": 0.03224401800025589,
+  "setup": {
+    "formation_s": 0.0012068199998793716,
+    "ybus_upload_s": 0.013002729000163527,
+    "inverse": {
+      "active": {
+        "sparse_lu_s": 0.0029784600001221406,
+        "inverse_columns_s": 0.0761135060001834,
+        "upload_s": 0.0032408290003331786
+      },
+      "reactive": {
+        "sparse_lu_s": 0.0024149400001078902,
+        "inverse_columns_s": 0.049310487000184366,
+        "upload_s": 0.0015144799999688985
+      }
+    },
+    "lu_matrix_upload_s": 0.0,
+    "total_s": 0.1498115209997195
+  },
+  "hbm_limit_bytes": 16909336064,
+  "julia": {
+    "first_s": 0.076442676,
+    "serial_ms_p95": 93.36957099999998,
+    "serial_valid_per_s": 11.664578325617464,
+    "thread_count": 4,
+    "threaded_s": 0.800000365,
+    "threaded_valid_per_s": 39.999981750008324,
+    "sha256": {
+      "profiles.json": "a1607bb7452335f7a6947574cc09c74a58e1d84cc396610d6d208e1dd37a7916",
+      "julia_v.f64": "30e3e402374e27f0a0c18b83e42e9c7a4d7dc698335e1ee5b621efaff97da233",
+      "network.json": "30d6737f98f0f652e257857cafbd7d03c315be24d06a81e357a12acb7c9026ff"
+    },
+    "buses": 1910,
+    "steady_serial_total_s": 5.486696408,
+    "powermodels": "0.21.5",
+    "serial_ms_median": 88.002105,
+    "profiles": 64,
+    "julia": "1.10.14",
+    "threaded_profiles": 32
+  },
+  "julia_converged": 64,
+  "thresholds": {
+    "vm_max_pu": 0.0001,
+    "angle_max_deg": 0.01,
+    "p_flow_max_mw": 0.25,
+    "q_flow_max_mvar": 0.25,
+    "slack_p_error_mw": 0.25,
+    "slack_q_error_mvar": 0.25,
+    "mismatch_max_pu": 0.001
+  },
+  "repetitions": 3,
+  "rows": [
+    {
+      "batch": 1,
+      "mode": "original",
+      "compile_s": 0.6129314650002016,
+      "first_after_compile_s": 0.05834701699996003,
+      "warm_s": [
+        0.0037490400000024238,
+        0.003730100000211678,
+        0.0037253899999996065
+      ],
+      "median_s": 0.003730100000211678,
+      "per_s": 268.08932734866397,
+      "valid_per_s": 268.08932734866397,
+      "process_peak_rss_bytes": 5084606464,
+      "hbm_peak_bytes": 54770688,
+      "hbm_live_bytes": 54669312,
+      "valid": 1,
+      "julia_valid": 1,
+      "nonfinite": 0,
+      "threshold_violations": {
+        "vm_max_pu": 0,
+        "angle_max_deg": 0,
+        "p_flow_max_mw": 0,
+        "q_flow_max_mvar": 0,
+        "slack_p_error_mw": 0,
+        "slack_q_error_mvar": 0,
+        "mismatch_max_pu": 0
+      },
+      "worst": {
+        "vm_max_pu": 1.364802455716685e-06,
+        "angle_max_deg": 0.00026066088880514685,
+        "p_flow_max_mw": 0.01625003708305428,
+        "q_flow_max_mvar": 0.02105384882520739,
+        "slack_p_error_mw": 0.0010812241496793717,
+        "slack_q_error_mvar": 0.0008815603109724179,
+        "mismatch_max_pu": 0.0004153498940643134,
+        "julia_mismatch_max_pu": 1.2020451115852305e-12
+      }
+    },
+    {
+      "batch": 1,
+      "mode": "centered",
+      "compile_s": 0.37715780799999266,
+      "first_after_compile_s": 0.009212839999690914,
+      "warm_s": [
+        0.00803034899990962,
+        0.007844959999601997,
+        0.00789124900029492
+      ],
+      "median_s": 0.00789124900029492,
+      "per_s": 126.72265188471773,
+      "valid_per_s": 126.72265188471773,
+      "process_peak_rss_bytes": 5131792384,
+      "hbm_peak_bytes": 56049152,
+      "hbm_live_bytes": 55947776,
+      "valid": 1,
+      "julia_valid": 1,
+      "nonfinite": 0,
+      "threshold_violations": {
+        "vm_max_pu": 0,
+        "angle_max_deg": 0,
+        "p_flow_max_mw": 0,
+        "q_flow_max_mvar": 0,
+        "slack_p_error_mw": 0,
+        "slack_q_error_mvar": 0,
+        "mismatch_max_pu": 0
+      },
+      "worst": {
+        "vm_max_pu": 1.902402280151705e-08,
+        "angle_max_deg": 4.949871453012725e-06,
+        "p_flow_max_mw": 0.000149787158498782,
+        "q_flow_max_mvar": 2.921031594382839e-05,
+        "slack_p_error_mw": 6.337332933981088e-05,
+        "slack_q_error_mvar": 2.921031594382839e-05,
+        "mismatch_max_pu": 1.4978715991986746e-06,
+        "julia_mismatch_max_pu": 1.2020451115852305e-12
+      }
+    },
+    {
+      "batch": 1,
+      "mode": "refined",
+      "compile_s": 0.8198837529998855,
+      "first_after_compile_s": 0.02017083900000216,
+      "warm_s": [
+        0.01817186900007073,
+        0.018511328999920806,
+        0.01785909900036131
+      ],
+      "median_s": 0.01817186900007073,
+      "per_s": 55.030112752634736,
+      "valid_per_s": 55.030112752634736,
+      "process_peak_rss_bytes": 5209059328,
+      "hbm_peak_bytes": 58667008,
+      "hbm_live_bytes": 58504704,
+      "valid": 1,
+      "julia_valid": 1,
+      "nonfinite": 0,
+      "threshold_violations": {
+        "vm_max_pu": 0,
+        "angle_max_deg": 0,
+        "p_flow_max_mw": 0,
+        "q_flow_max_mvar": 0,
+        "slack_p_error_mw": 0,
+        "slack_q_error_mvar": 0,
+        "mismatch_max_pu": 0
+      },
+      "worst": {
+        "vm_max_pu": 5.329070518200751e-15,
+        "angle_max_deg": 2.2583039587008273e-12,
+        "p_flow_max_mw": 7.673861546209082e-11,
+        "q_flow_max_mvar": 4.975464484857639e-11,
+        "slack_p_error_mw": 7.673861546209082e-11,
+        "slack_q_error_mvar": 3.268496584496461e-11,
+        "mismatch_max_pu": 8.54643982411974e-13,
+        "julia_mismatch_max_pu": 1.2020451115852305e-12
+      }
+    },
+    {
+      "batch": 64,
+      "mode": "original",
+      "compile_s": 4.907446317999984,
+      "first_after_compile_s": 0.04798591700000543,
+      "warm_s": [
+        0.01571864800007461,
+        0.015408699000090564,
+        0.014913908999915293
+      ],
+      "median_s": 0.015408699000090564,
+      "per_s": 4153.4979688826315,
+      "valid_per_s": 4153.4979688826315,
+      "process_peak_rss_bytes": 6079397888,
+      "hbm_peak_bytes": 80557056,
+      "hbm_live_bytes": 75133440,
+      "valid": 64,
+      "julia_valid": 64,
+      "nonfinite": 0,
+      "threshold_violations": {
+        "vm_max_pu": 0,
+        "angle_max_deg": 0,
+        "p_flow_max_mw": 0,
+        "q_flow_max_mvar": 0,
+        "slack_p_error_mw": 0,
+        "slack_q_error_mvar": 0,
+        "mismatch_max_pu": 0
+      },
+      "worst": {
+        "vm_max_pu": 1.577233565308589e-06,
+        "angle_max_deg": 0.001597980782221267,
+        "p_flow_max_mw": 0.05269833666456947,
+        "q_flow_max_mvar": 0.024597893407740656,
+        "slack_p_error_mw": 0.05269833666456947,
+        "slack_q_error_mvar": 0.02088979935948032,
+        "mismatch_max_pu": 0.0004325887830271526,
+        "julia_mismatch_max_pu": 9.891254992309082e-10
+      }
+    },
+    {
+      "batch": 64,
+      "mode": "centered",
+      "compile_s": 3.739438586000233,
+      "first_after_compile_s": 0.02821243800008233,
+      "warm_s": [
+        0.023417208999944705,
+        0.022726797999894188,
+        0.022422639000069466
+      ],
+      "median_s": 0.022726797999894188,
+      "per_s": 2816.0588218497815,
+      "valid_per_s": 2816.0588218497815,
+      "process_peak_rss_bytes": 6556930048,
+      "hbm_peak_bytes": 93609472,
+      "hbm_live_bytes": 88185856,
+      "valid": 64,
+      "julia_valid": 64,
+      "nonfinite": 0,
+      "threshold_violations": {
+        "vm_max_pu": 0,
+        "angle_max_deg": 0,
+        "p_flow_max_mw": 0,
+        "q_flow_max_mvar": 0,
+        "slack_p_error_mw": 0,
+        "slack_q_error_mvar": 0,
+        "mismatch_max_pu": 0
+      },
+      "worst": {
+        "vm_max_pu": 9.28762136087613e-08,
+        "angle_max_deg": 0.00010407455701765426,
+        "p_flow_max_mw": 0.0030459683733496945,
+        "q_flow_max_mvar": 0.0013501032981366734,
+        "slack_p_error_mw": 0.0030459683733496945,
+        "slack_q_error_mvar": 0.0013501032981366734,
+        "mismatch_max_pu": 3.5416055089875425e-05,
+        "julia_mismatch_max_pu": 9.891254992309082e-10
+      }
+    },
+    {
+      "batch": 64,
+      "mode": "refined",
+      "compile_s": 7.203065616999993,
+      "first_after_compile_s": 0.05761978700002146,
+      "warm_s": [
+        0.0491620170000715,
+        0.048602556999867375,
+        0.04894261700019342
+      ],
+      "median_s": 0.04894261700019342,
+      "per_s": 1307.65381834296,
+      "valid_per_s": 1307.65381834296,
+      "process_peak_rss_bytes": 7241281536,
+      "hbm_peak_bytes": 124133376,
+      "hbm_live_bytes": 114286592,
+      "valid": 64,
+      "julia_valid": 64,
+      "nonfinite": 0,
+      "threshold_violations": {
+        "vm_max_pu": 0,
+        "angle_max_deg": 0,
+        "p_flow_max_mw": 0,
+        "q_flow_max_mvar": 0,
+        "slack_p_error_mw": 0,
+        "slack_q_error_mvar": 0,
+        "mismatch_max_pu": 0
+      },
+      "worst": {
+        "vm_max_pu": 1.141620131761556e-11,
+        "angle_max_deg": 1.4593394504796637e-09,
+        "p_flow_max_mw": 5.4852655750892154e-08,
+        "q_flow_max_mvar": 4.8163562027525586e-08,
+        "slack_p_error_mw": 5.4852655750892154e-08,
+        "slack_q_error_mvar": 3.3719871339599194e-08,
+        "mismatch_max_pu": 1.3606422769424392e-12,
+        "julia_mismatch_max_pu": 9.891254992309082e-10
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+Loading JAX and reading the network...
+JAX 0.11.1 | Tesla T4 (gpu) | 1.846 s
+case300: 300 buses | 1,024 operating points
+Topology prepared in 0.040 s
+First AC batch (includes JAX compilation)...
+First batch: 2.038 s
+Warm run 1: 0.250 s
+Warm run 2: 0.222 s
+Warm run 3: 0.204 s
+Warm median: 0.222 s | 4,603 solves/s
+Converged: 1,024/1,024 | Max AC mismatch: 2.18e-12 p.u.

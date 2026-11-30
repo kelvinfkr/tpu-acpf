@@ -1,0 +1,44 @@
+{
+  "grid": "activsg70k",
+  "backend": "SciPy sparse FP64 CPU",
+  "buses": 70000,
+  "branches": 88207,
+  "profiles": 8,
+  "iterations": 24,
+  "setup_s": 0.27906021300077555,
+  "solve_s": [
+    2.4120800790005887,
+    2.2934211530009634,
+    2.2661156430003757
+  ],
+  "median_s": 2.2934211530009634,
+  "julia": "1.10.14",
+  "powermodels": "0.21.5",
+  "sha256": {
+    "profiles.json": "c9ae5a68dd2444f23ef16ae0f1eb3c5c8532ab547c734a97f8fa3ebd6de7361e",
+    "julia_v.f64": "05a22d5ba87639082e12a2f28dd5d237cf5c4925af2af918b95e16a32c670d79",
+    "network.json": "4dfaf266268e79a6d8eff43cc05b91989ab7bde507bcc4cac8d7e8baa2ab34cb"
+  },
+  "valid": 8,
+  "julia_valid": 8,
+  "nonfinite": 0,
+  "threshold_violations": {
+    "vm_max_pu": 0,
+    "angle_max_deg": 0,
+    "p_flow_max_mw": 0,
+    "q_flow_max_mvar": 0,
+    "slack_p_error_mw": 0,
+    "slack_q_error_mvar": 0,
+    "mismatch_max_pu": 0
+  },
+  "worst": {
+    "vm_max_pu": 9.54281098586307e-12,
+    "angle_max_deg": 1.5070060545432686e-09,
+    "p_flow_max_mw": 1.46512935117471e-07,
+    "q_flow_max_mvar": 9.472986284286833e-08,
+    "slack_p_error_mw": 7.169722593403094e-08,
+    "slack_q_error_mvar": 9.472986284286833e-08,
+    "mismatch_max_pu": 3.3714811539599e-11,
+    "julia_mismatch_max_pu": 8.634183613236584e-10
+  }
+}

@@ -24,4 +24,19 @@ python benchmarks/scale_benchmark.py --work work/subgrids --out runs/subgrids \
     --grid activsg70k_subgrid_30000 --modes refined --require-backend tpu
 ```
 
-Use `--require-backend gpu` with a CUDA-enabled JAX installation. Device memory depends on the grid size, number of PQ buses and batch size. The refined solver allocates dense update matrices on the device.
+Use `--require-backend gpu` with a CUDA-enabled JAX installation. The archived 30,000-bus T4 run used `XLA_PYTHON_CLIENT_ALLOCATOR=platform XLA_PYTHON_CLIENT_PREALLOCATE=false`. Its 8-point batch hit the GPU memory limit during XLA autotuning. Device memory depends on the grid size, number of PQ buses and batch size. The refined solver allocates dense update matrices on the device.
+
+
+## Sparse CPU comparison on the full network
+
+The SciPy comparison reuses sparse LU factors and calculates the nonlinear residual in FP64. It checks voltage, angle, terminal power, slack injection and residual against Julia using the same thresholds as the accelerator benchmark.
+
+After downloading and normalizing the source above, generate the full 32-profile sequence with `--batches 1 8 32`, then copy its first eight rows into the normalized source directory. Use those profiles for both solvers.
+
+```bash
+python -c 'import json,pathlib; p=pathlib.Path("work/subgrids/activsg70k_subgrid_30000/profiles.json"); pathlib.Path("work/activsg70k/profiles.json").write_text(json.dumps(json.loads(p.read_text())[:8], separators=(",",":"))+"\n")'
+julia --project=julia julia/scale_reference.jl work/activsg70k
+python benchmarks/sparse_cpu_check.py work/activsg70k --out runs/activsg70k_cpu_sparse.json
+```
+
+Use `--batches 1 8 32` with the subgrid generator to reproduce the archived full-network profiles.

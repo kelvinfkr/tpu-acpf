@@ -75,8 +75,8 @@ def check_profile(n, v, ref):
         angle_max_deg=float(np.max(np.abs(np.rad2deg(np.angle(v * np.conj(ref)))))),
         p_flow_max_mw=float(delta[:, [0, 2]].max()),
         q_flow_max_mvar=float(delta[:, [1, 3]].max()),
-        slack_p_error_mw=float(abs((s - js).real) * n.base),
-        slack_q_error_mvar=float(abs((s - js).imag) * n.base),
+        slack_p_error_mw=float(np.max(abs((s - js).real)) * n.base),
+        slack_q_error_mvar=float(np.max(abs((s - js).imag)) * n.base),
         mismatch_max_pu=r,
         julia_mismatch_max_pu=jr,
     )

@@ -1,0 +1,30 @@
+{
+  "first_s": 7.454674689,
+  "serial_ms_p95": 8302.87573785,
+  "serial_valid_per_s": 0.14216561017279147,
+  "thread_count": 1,
+  "threaded_s": 62.711179117,
+  "threaded_valid_per_s": 0.12756896158935924,
+  "sha256": {
+    "profiles.json": "c9ae5a68dd2444f23ef16ae0f1eb3c5c8532ab547c734a97f8fa3ebd6de7361e",
+    "julia_v.f64": "2e41d11feadea46908f47bd22d447dca02123f6b0714db31b51e6e4b094133e1",
+    "network.json": "1a3c3ce490259539c3ba3ff2142b51ffd839cae42eaf7d09a7ccc9b5ac507c7b"
+  },
+  "valid": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "buses": 82000,
+  "steady_serial_total_s": 56.272399424,
+  "powermodels": "0.21.5",
+  "serial_ms_median": 7043.30624,
+  "profiles": 8,
+  "julia": "1.10.14",
+  "threaded_profiles": 8
+}

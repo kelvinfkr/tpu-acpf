@@ -19,23 +19,24 @@ class Network:
     y: csc_matrix
     pv: np.ndarray
     pq: np.ndarray
-    slack: int
+    slack: int | np.ndarray
     vm: np.ndarray
     va: np.ndarray
     p: np.ndarray
     q: np.ndarray
     load: np.ndarray
+    fixed_load: np.ndarray
     base: float
     connected: bool
 
     @classmethod
-    def read(cls, data):
+    def read(cls, data, *, allow_islands=False):
         bus = np.array(sorted(map(int, data["bus"])))
         bus_rows = [data["bus"][str(i)] for i in bus]
         loc = {i: j for j, i in enumerate(bus)}
         kind = np.array([b["bus_type"] for b in bus_rows])
         refs = np.flatnonzero(kind == 3)
-        if len(refs) != 1:
+        if not allow_islands and len(refs) != 1:
             raise ValueError("A connected snapshot requires one slack bus")
         branch = np.array(
             sorted(int(i) for i, b in data["branch"].items() if b["br_status"])
@@ -65,16 +66,20 @@ class Network:
             shape=(n, n),
         ).tocsc()
         adj = coo_matrix((np.ones(len(f)), (f, t)), shape=(n, n))
-        connected = connected_components(adj, directed=False, return_labels=False) == 1
+        components, labels = connected_components(adj, directed=False)
+        if allow_islands and not np.all(np.bincount(labels[refs], minlength=components) == 1):
+            raise ValueError("Each AC island requires one slack bus")
         gen = np.zeros(n, complex)
         load = np.zeros(n, complex)
+        fixed_load = np.zeros(n, complex)
         for g in data["gen"].values():
             if g["gen_status"]:
                 gen[loc[g["gen_bus"]]] += complex(g["pg"], g["qg"])
         for v in data["load"].values():
             if v["status"]:
-                load[loc[v["load_bus"]]] += complex(v["pd"], v["qd"])
-        s = gen - load
+                demand = fixed_load if v.get("fixed", False) else load
+                demand[loc[v["load_bus"]]] += complex(v["pd"], v["qd"])
+        s = gen - load - fixed_load
         return cls(
             bus,
             branch,
@@ -86,14 +91,15 @@ class Network:
             y,
             np.flatnonzero(kind == 2),
             np.flatnonzero(kind == 1),
-            int(refs[0]),
+            int(refs[0]) if len(refs) == 1 else refs,
             np.array([b.get("vm_start", b["vm"]) for b in bus_rows]),
             np.array([b.get("va_start", b["va"]) for b in bus_rows]),
             s.real,
             s.imag,
             load,
+            fixed_load,
             float(data["baseMVA"]),
-            connected,
+            components == 1,
         )
 
     @property
@@ -142,4 +148,5 @@ class Network:
         st = vt * np.conj(ytf * vf + ytt * vt)
         flow = np.column_stack((sf.real, sf.imag, st.real, st.imag))
         delta = np.r_[(s.real - self.p)[self.pvpq], (s.imag - self.q)[self.pq]]
-        return flow, s[self.slack] + self.load[self.slack], float(np.max(np.abs(delta)))
+        slack = s[self.slack] + self.load[self.slack] + self.fixed_load[self.slack]
+        return flow, slack, float(np.max(np.abs(delta)))

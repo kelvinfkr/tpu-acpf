@@ -2,7 +2,7 @@ using PowerModels, JSON, SHA, LinearAlgebra, Statistics
 PowerModels.silence()
 BLAS.set_num_threads(1)
 
-function loadcase(folder)
+function loadcase(folder; fixed_hvdc=false)
     network_file = joinpath(folder, "network.json")
     if !isfile(network_file)
         source = only(filter(p -> endswith(p, ".m"), readdir(folder; join=true)))
@@ -18,22 +18,46 @@ function loadcase(folder)
             branch = kv.second
             return !(branch["f_bus"] in offline || branch["t_bus"] in offline) && branch["br_status"] != 0
         end
-        slack_angle = only(b["va"] for b in values(data["bus"]) if b["bus_type"] == 3)
-        for b in values(data["bus"])
-            b["va"] -= slack_angle
-            b["vm_start"] = b["vm"]
-            b["va_start"] = b["va"]
+        if fixed_hvdc
+            links = pop!(data, "dcline")
+            data["dcline"] = Dict{String,Any}()
+            data["fixed_dc_links"] = links
+            index = maximum(parse.(Int, collect(keys(data["load"]))))
+            for link in values(links)
+                link["br_status"] == 0 && continue
+                for (bus, p, q) in (("f_bus", "pf", "qf"), ("t_bus", "pt", "qt"))
+                    index += 1
+                    data["load"][string(index)] = Dict{String,Any}(
+                        "index" => index, "load_bus" => link[bus], "status" => 1,
+                        "pd" => link[p], "qd" => link[q], "fixed" => true,
+                    )
+                end
+            end
+        end
+        for component in PowerModels.calc_connected_components(data)
+            buses = [data["bus"][string(i)] for i in component]
+            slack_angle = only(b["va"] for b in buses if b["bus_type"] == 3)
+            for b in buses
+                b["va"] -= slack_angle
+                b["vm_start"] = b["vm"]
+                b["va_start"] = b["va"]
+            end
         end
         open(io -> JSON.print(io, data), network_file, "w")
     end
     data = JSON.parsefile(network_file)
-    length(PowerModels.calc_connected_components(data)) == 1 || error("Scale case must be connected")
+    if fixed_hvdc
+        haskey(data, "fixed_dc_links") || error("Missing fixed HVDC terminal schedule")
+    else
+        length(PowerModels.calc_connected_components(data)) == 1 || error("Scale case must be connected")
+    end
     return data
 end
 
 function solve_one(data, base, profile)
     p, q = profile
     for (i, load) in data["load"]
+        get(load, "fixed", false) && continue
         load["pd"] = base["load"][i]["pd"] * p
         load["qd"] = base["load"][i]["qd"] * q
     end
@@ -44,8 +68,8 @@ function solve_one(data, base, profile)
     return PowerModels.compute_ac_pf(data; ftol=1e-9, xtol=0.0, iterations=60)
 end
 
-function run_reference(folder)
-    base = loadcase(folder)
+function run_reference(folder; fixed_hvdc=false)
+    base = loadcase(folder; fixed_hvdc)
     bus = sort(parse.(Int, collect(keys(base["bus"]))))
     profiles = JSON.parsefile(joinpath(folder, "profiles.json"))
     data = deepcopy(base)
@@ -101,5 +125,8 @@ function run_reference(folder)
 end
 
 if abspath(PROGRAM_FILE) == @__FILE__
-    foreach(run_reference, ARGS)
+    fixed_hvdc = "--fixed-hvdc" in ARGS
+    foreach(filter(!=("--fixed-hvdc"), ARGS)) do folder
+        run_reference(folder; fixed_hvdc)
+    end
 end

@@ -146,6 +146,10 @@ The full ACTIVSg70k case was also run using a sparse FP64 CPU solver. All eight 
 
 The CLI timing comparison includes a matched 32,000-bus run on NVIDIA L4 and its host CPU, as well as CPU scaling through 88,207 branches. [Large-grid CLI timing](results/cli_timing/README.md)
 
+## Continental U.S. benchmark
+
+The SyntheticUSA case includes **82,000 buses**, 104,121 AC branches, and nine HVDC ties across the Eastern, Western and Texas interconnections. The sparse solver retains each interconnection's reference angle and the published HVDC terminal setpoints. One NVIDIA L4 solved eight operating points in **0.155 s** after setup, compared with **4.655 s** on its host CPU. All eight passed the Julia PowerModels checks. [Results and reproduction commands](docs/national_grid_benchmark.md)
+
 ## Citation
 
 TPU-ACPF contributors. *TPU-ACPF: Batched AC power flow on tensor processing units*. Version 0.1.0 (2026). Include the Git commit used for the calculation. [GitHub repository](https://github.com/kelvinfkr/tpu-acpf) · [CITATION.cff](CITATION.cff)

@@ -1,0 +1,22 @@
+{
+  "syntheticusa_cudss_1": {
+    "gpu_base_mib": 0,
+    "sampled_gpu_peak_mib": 360,
+    "exit_code": 0,
+    "process_wall_s": 7.0739626600000065
+  },
+  "syntheticusa_scipy_1": {
+    "exit_code": 0,
+    "process_wall_s": 6.224222664999957
+  },
+  "syntheticusa_cudss_8": {
+    "gpu_base_mib": 0,
+    "sampled_gpu_peak_mib": 488,
+    "exit_code": 0,
+    "process_wall_s": 7.290030165999951
+  },
+  "syntheticusa_scipy_8": {
+    "exit_code": 0,
+    "process_wall_s": 19.04482949999999
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "grid": "syntheticusa",
+  "backend": "cuDSS sparse FP64 CUDA",
+  "cpu_model": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+  "logical_cpus": 12,
+  "blas_threads": 1,
+  "buses": 82000,
+  "branches": 104121,
+  "profiles": 1,
+  "iterations": 16,
+  "setup_s": 1.9539741070000218,
+  "solve_s": [
+    0.31175307499995597,
+    0.025002281999945808,
+    0.024855960000081723
+  ],
+  "median_s": 0.025002281999945808,
+  "julia": "1.10.14",
+  "powermodels": "0.21.5",
+  "sha256": {
+    "profiles.json": "c9ae5a68dd2444f23ef16ae0f1eb3c5c8532ab547c734a97f8fa3ebd6de7361e",
+    "julia_v.f64": "2e41d11feadea46908f47bd22d447dca02123f6b0714db31b51e6e4b094133e1",
+    "network.json": "1a3c3ce490259539c3ba3ff2142b51ffd839cae42eaf7d09a7ccc9b5ac507c7b"
+  },
+  "gpu_model": "NVIDIA L4",
+  "cuda_driver_version": 13000,
+  "cuda_runtime_version": 13000,
+  "sparse_input_bytes": 12881860,
+  "valid": 1,
+  "julia_valid": 1,
+  "nonfinite": 0,
+  "threshold_violations": {
+    "vm_max_pu": 0,
+    "angle_max_deg": 0,
+    "p_flow_max_mw": 0,
+    "q_flow_max_mvar": 0,
+    "slack_p_error_mw": 0,
+    "slack_q_error_mvar": 0,
+    "mismatch_max_pu": 0
+  },
+  "worst": {
+    "vm_max_pu": 9.550804591640372e-12,
+    "angle_max_deg": 1.1657357556329813e-09,
+    "p_flow_max_mw": 3.0108004978046665e-08,
+    "q_flow_max_mvar": 4.6950823784364104e-08,
+    "slack_p_error_mw": 2.935571785656066e-08,
+    "slack_q_error_mvar": 8.107581273009146e-09,
+    "mismatch_max_pu": 9.792218881036214e-10,
+    "julia_mismatch_max_pu": 3.358591182944792e-11
+  },
+  "ac_reference_buses": [
+    30902,
+    2040845,
+    3007098
+  ],
+  "fixed_hvdc_links": 9
+}

@@ -53,7 +53,7 @@ def main():
     FULL_PAIRED = True  # @param {type:"boolean"}
     PLATFORM = "tpu"  # @param ["tpu", "gpu", "cpu"]
     JULIA_THREADS = 12  # @param {type:"integer"}
-    SUBGRID_BUSES = 0  # @param [0, 30000, 32000, 36000] {type:"raw"}
+    SUBGRID_BUSES = 0  # @param ["0", "30000", "32000", "36000"] {type:"raw"}
     SUBGRID_PROFILES = 8  # @param {type:"integer"}
     LARGE_GRID = ""  # @param ["", "pegase9241", "activsg10k", "pegase13659", "activsg25k"]
     """)
@@ -79,26 +79,36 @@ def main():
            "OPENBLAS_NUM_THREADS":"2", "OMP_NUM_THREADS":"2", "PYTHONUNBUFFERED":"1"}
     def run(args, extra_env=None):
         subprocess.run(list(map(str, args)), cwd=ROOT, env={**env, **(extra_env or {})}, check=True)
-    def python(script, *args):
-        run([sys.executable, ROOT/"benchmarks"/script, *args])
+    def python(script, *args, extra_env=None):
+        run([sys.executable, ROOT/"benchmarks"/script, *args], extra_env=extra_env)
     '''
     data = "(\n" + "\n".join("    " + repr(part) for part in encoded) + "\n)"
     cell("code", textwrap.dedent(unpack).replace("CHECKSUM", checksum).replace("ARCHIVE", data))
-    cell("code", """
+    cell("code", '''
     # @title Three loading levels on the selected grid
+    import textwrap
+    import numpy as np
+    starter = """
+    import sys
     import jax
     import numpy as np
     from benchmarks.prepare import base_case
     from tpu_acpf import PowerFlow
 
-    pf = PowerFlow(base_case(STARTER_CASE))
+    case, platform = sys.argv[1:]
+    device = jax.devices()[0]
+    if device.platform != platform:
+        raise RuntimeError(f"Selected {platform}; JAX initialized {device.platform}.")
+    pf = PowerFlow(base_case(case))
     scale = np.array([0.95, 1.0, 1.05])[:, None]
     flow = pf.solve(p=scale*pf.base_p, q=scale*pf.base_q)
     assert flow.converged.all()
-    print(STARTER_CASE, "|", jax.devices()[0], "| maximum AC mismatch (p.u.)", flow.max_mismatch_pu)
+    print(case, "|", device, "| maximum AC mismatch (p.u.)", flow.max_mismatch_pu)
     print("Minimum voltage by operating point (p.u.)", np.abs(flow.voltage).min(axis=1))
     print("First branch P/Q at both ends (p.u.)", pf.branch_flows(flow.voltage[1])[0])
-    """)
+    """
+    run([sys.executable, "-c", textwrap.dedent(starter), STARTER_CASE, PLATFORM])
+    ''')
     cell("markdown", """
     ## Compare with Julia
     Enable the paired experiment above, select TPU or GPU in Colab, and match PLATFORM to that runtime. Full mode uses 1,024 matched profiles. The short run uses four. Both codes run on the same host and compute each pair’s maximum change in bus voltage magnitude. The 25,000-bus option needs sufficient device and host memory.
@@ -106,8 +116,6 @@ def main():
     cell("code", """
     # @title Prepare Julia 1.10.14 for the optional experiments
     if RUN_PAIRED or LARGE_GRID or SUBGRID_BUSES:
-        if jax.default_backend() != PLATFORM:
-            raise RuntimeError(f"Select a {PLATFORM} runtime or change PLATFORM to {jax.default_backend()}.")
         if JULIA_THREADS < 1:
             raise ValueError("JULIA_THREADS must be positive.")
         julia = shutil.which("julia")
@@ -177,11 +185,19 @@ def main():
                 raise ValueError("Unexpected MATPOWER source SHA-256")
         julia_run(1, "-e", 'include(ARGS[1]); loadcase(ARGS[2])', ROOT/"julia/scale_reference.jl", source)
         python("subgrid_inputs.py", "--source", source, "--work", work, "--sizes", SUBGRID_BUSES,
-               "--batches", *sorted({1, SUBGRID_PROFILES}))
+               "--batches", *sorted({1, SUBGRID_PROFILES, 32}))
         grid = f"activsg70k_subgrid_{SUBGRID_BUSES}"
         julia_run(1, ROOT/"julia/scale_reference.jl", work/grid)
+        memory = {}
+        if PLATFORM == "gpu":
+            memory = {
+                "XLA_PYTHON_CLIENT_ALLOCATOR": "platform",
+                "XLA_PYTHON_CLIENT_PREALLOCATE": "false",
+                "XLA_FLAGS": env.get("XLA_FLAGS", "") + " --xla_gpu_autotune_level=0",
+            }
         python("scale_benchmark.py", "--work", work, "--out", out, "--grid", grid,
-               "--modes", "refined", "--require-backend", PLATFORM)
+               "--batches", SUBGRID_PROFILES, "--modes", "refined",
+               "--require-backend", PLATFORM, extra_env=memory)
     """)
     doc = dict(nbformat=4, nbformat_minor=5, cells=cells,
                metadata={"colab":{"name":"TPU_ACPF.ipynb"}, "kernelspec":{

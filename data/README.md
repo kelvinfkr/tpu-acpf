@@ -1,5 +1,7 @@
 # Network inputs
 
+The bundled `texas_grid_ac.json.gz` is a gzip copy of the electrical case from ITCPG.jl, credited to Julian Stürmer and Mehrnaz Anvari (Zenodo record 10077864). See the [upstream MIT notice](ITCPG-LICENSE.txt) and the [CC BY 4.0 terms listed on the Zenodo release](https://creativecommons.org/licenses/by/4.0/). The MIT license at the repository root applies to the original TPU-ACPF software. Downloaded cases and dependencies retain their upstream terms.
+
 `texas_grid_ac.json.gz` is the PowerModels-format electrical case bundled with ITCPG.jl. Decompressed SHA-256: `46d243f7b2e8b0ba8a54da650f39854ca2f73a4d76ed6f492db0f8ce4ddce3b7`. The source has 2,000 synthetic buses, 3,206 branch records and a 100 MVA base. Ninety buses have type 4 and are removed before the base operating case is solved. The suite filters out offline equipment and preserves the remaining external IDs.
 
 The ACTIVSg2000 case is a synthetic model published by Texas A&M. Network locations and equipment do not identify actual grid assets. [Texas A&M case page](https://electricgrids.engr.tamu.edu/electric-grid-test-cases/activsg2000/) · [Stürmer et al.](https://doi.org/10.1038/s41560-023-01434-1) · [ITCPG.jl release](https://doi.org/10.5281/zenodo.10077864)

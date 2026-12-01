@@ -155,3 +155,7 @@ On Kaggle, a single TPU v5e with FP64 sparse triangular solves on the host CPU a
 ## Citation
 
 TPU-ACPF contributors. *TPU-ACPF: Batched AC power flow on tensor processing units*. Version 0.1.0 (2026). Include the Git commit used for the calculation. [GitHub repository](https://github.com/kelvinfkr/tpu-acpf) · [CITATION.cff](CITATION.cff)
+
+## License
+
+The original TPU-ACPF software is available under the [MIT License](LICENSE). [Third-party case attribution and terms](data/README.md)

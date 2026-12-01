@@ -1,0 +1,17 @@
+{
+  "device": "TPU v5 lite",
+  "platform": "tpu",
+  "device_count": 8,
+  "jax": "0.11.0",
+  "hbm": {
+    "num_allocs": 1,
+    "bytes_in_use": 27136,
+    "peak_bytes_in_use": 27136,
+    "largest_alloc_size": 27136,
+    "bytes_limit": 16909332480,
+    "bytes_reserved": 0,
+    "peak_bytes_reserved": 0,
+    "bytes_reservable_limit": 16909332480,
+    "largest_free_block_bytes": 16909305344
+  }
+}

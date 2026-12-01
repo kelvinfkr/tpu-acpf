@@ -1,0 +1,59 @@
+{
+  "grid": "syntheticusa",
+  "backend": "JAX sparse FP32 TPU residuals / SciPy FP64 host factors",
+  "cpu_model": "AMD EPYC 7B13",
+  "logical_cpus": 224,
+  "blas_threads": 1,
+  "buses": 82000,
+  "branches": 104121,
+  "profiles": 1,
+  "iterations": 64,
+  "setup_s": 10.195675085999994,
+  "solve_s": [
+    4.518161128999964,
+    2.768028400999981,
+    2.7822858289999886,
+    2.8780911900000206,
+    2.895129957999984
+  ],
+  "median_s": 2.8780911900000206,
+  "julia": "1.10.14",
+  "powermodels": "0.21.5",
+  "sha256": {
+    "profiles.json": "c9ae5a68dd2444f23ef16ae0f1eb3c5c8532ab547c734a97f8fa3ebd6de7361e",
+    "julia_v.f64": "2e41d11feadea46908f47bd22d447dca02123f6b0714db31b51e6e4b094133e1",
+    "network.json": "1a3c3ce490259539c3ba3ff2142b51ffd839cae42eaf7d09a7ccc9b5ac507c7b"
+  },
+  "tpu_model": "TPU v5 lite",
+  "jax": "0.11.0",
+  "sparse_input_bytes": 12881860,
+  "superlu_factor_bytes": 29087908,
+  "valid": 1,
+  "julia_valid": 1,
+  "nonfinite": 0,
+  "threshold_violations": {
+    "vm_max_pu": 0,
+    "angle_max_deg": 0,
+    "p_flow_max_mw": 0,
+    "q_flow_max_mvar": 0,
+    "slack_p_error_mw": 0,
+    "slack_q_error_mvar": 0,
+    "mismatch_max_pu": 0
+  },
+  "worst": {
+    "vm_max_pu": 3.9412917374193057e-13,
+    "angle_max_deg": 4.2060433899702864e-11,
+    "p_flow_max_mw": 1.7076451364061995e-09,
+    "q_flow_max_mvar": 4.553326465872587e-09,
+    "slack_p_error_mw": 7.313261107810831e-10,
+    "slack_q_error_mvar": 9.339196083146817e-11,
+    "mismatch_max_pu": 1.9588156892037097e-11,
+    "julia_mismatch_max_pu": 3.358591182944792e-11
+  },
+  "ac_reference_buses": [
+    30902,
+    2040845,
+    3007098
+  ],
+  "fixed_hvdc_links": 9
+}

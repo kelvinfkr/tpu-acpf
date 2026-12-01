@@ -150,6 +150,8 @@ The CLI timing comparison includes a matched 32,000-bus run on NVIDIA L4 and its
 
 The SyntheticUSA case includes **82,000 buses**, 104,121 AC branches, and nine HVDC ties across the Eastern, Western and Texas interconnections. The sparse solver retains each interconnection's reference angle and the published HVDC terminal setpoints. One NVIDIA L4 solved eight operating points in **0.155 s** after setup, compared with **4.655 s** on its host CPU. All eight passed the Julia PowerModels checks. [Results and reproduction commands](docs/national_grid_benchmark.md)
 
+On Kaggle, a single TPU v5e with FP64 sparse triangular solves on the host CPU also passed the Julia checks for both batch sizes. Eight operating points took **3.722 s** at the warm median, versus **2.595 s** for SciPy on the same host. The first solves took 33.369 s and 2.569 s, respectively, excluding setup. [TPU and CPU timing, raw results and reproduction commands](docs/national_grid_benchmark.md#tpu-and-cpu-on-the-same-kaggle-host)
+
 ## Citation
 
 TPU-ACPF contributors. *TPU-ACPF: Batched AC power flow on tensor processing units*. Version 0.1.0 (2026). Include the Git commit used for the calculation. [GitHub repository](https://github.com/kelvinfkr/tpu-acpf) · [CITATION.cff](CITATION.cff)

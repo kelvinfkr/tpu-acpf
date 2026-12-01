@@ -1,0 +1,30 @@
+{
+  "syntheticusa_tpu-hybrid_1": {
+    "exit_code": 0,
+    "process_wall_s": 36.28659614399999,
+    "valid": 1,
+    "first_s": 4.518161128999964,
+    "warm_median_s": 2.8301885095000046
+  },
+  "syntheticusa_scipy_1": {
+    "exit_code": 0,
+    "process_wall_s": 4.8239383669999825,
+    "valid": 1,
+    "first_s": 0.29912922900001604,
+    "warm_median_s": 0.28697356999998647
+  },
+  "syntheticusa_tpu-hybrid_8": {
+    "exit_code": 0,
+    "process_wall_s": 69.237071561,
+    "valid": 8,
+    "first_s": 33.36892093899996,
+    "warm_median_s": 3.722132655000024
+  },
+  "syntheticusa_scipy_8": {
+    "exit_code": 0,
+    "process_wall_s": 13.898534407,
+    "valid": 8,
+    "first_s": 2.5686356989999695,
+    "warm_median_s": 2.594528564999962
+  }
+}

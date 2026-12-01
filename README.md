@@ -2,6 +2,17 @@
 
 TPU-ACPF solves balanced, steady-state AC power flow for batches of operating points. It reuses the network matrices across a batch, updates voltages in FP32 on a TPU or a CUDA GPU and evaluates the nonlinear AC residual in FP64 on the host. A user can supply a new network or change the injections on a prepared one.
 
+Maintained by **Kairui Feng** · Shanghai Innovation Institute (SII) · Tongji University
+
+<p>
+  <a href="https://www.sii.edu.cn/yw/"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://www.sii.edu.cn/_upload/tpl/00/09/9/template9/images/logo_w.svg">
+    <img src="https://www.sii.edu.cn/_upload/tpl/00/09/9/template9/images/logo.svg" height="42" alt="Shanghai Innovation Institute">
+  </picture></a>
+  &nbsp;&nbsp;
+  <a href="https://www.tongji.edu.cn/xxgk1/xxbs1.htm"><img src="https://www.tongji.edu.cn/images/logo.png" height="42" alt="Tongji University"></a>
+</p>
+
 [Colab notebook](https://colab.research.google.com/github/kelvinfkr/tpu-acpf/blob/main/notebooks/TPU_ACPF.ipynb) · [Downloadable notebook](notebooks/TPU_ACPF.ipynb) · [Software citation](CITATION.cff)
 
 ## See it run
@@ -154,7 +165,7 @@ On Kaggle, a single TPU v5e with FP64 sparse triangular solves on the host CPU a
 
 ## Citation
 
-TPU-ACPF contributors. *TPU-ACPF: Batched AC power flow on tensor processing units*. Version 0.1.0 (2026). Include the Git commit used for the calculation. [GitHub repository](https://github.com/kelvinfkr/tpu-acpf) · [CITATION.cff](CITATION.cff)
+Feng, K., & TPU-ACPF contributors. *TPU-ACPF: Batched AC power flow on tensor processing units*. Version 0.1.0 (2026). Include the Git commit used for the calculation. [GitHub repository](https://github.com/kelvinfkr/tpu-acpf) · [CITATION.cff](CITATION.cff)
 
 ## License
 

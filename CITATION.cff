@@ -4,6 +4,9 @@ title: "TPU-ACPF: Batched AC power flow on tensor processing units"
 type: software
 license: MIT
 authors:
+  - given-names: "Kairui"
+    family-names: "Feng"
+    affiliation: "Shanghai Innovation Institute and Tongji University"
   - name: "TPU-ACPF contributors"
 version: "0.1.0"
 date-released: 2026-11-30
